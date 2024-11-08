@@ -18,16 +18,18 @@ Indeed, the result of the computation gives the ID according to the EU directive
 that could be decomposed as a pipe-separated string with:
 - the projection system, eg. `WGS84`;
 - the resolution of the grid, ie. the size of the square, eg. `200m` for $200\text{ m}$;
-- the bottom-left point of the grid's bounding-box defined by:
+- the bottom-left point of the grid's bounding box defined by:
   * its latitude in decimal degrees, eg. `N2471400` for $\text{N }24.71400°$;
   * its longitude, eg. `E0486123` for $\text{E }4.86123°$.
 
 It would need as input parameters:
-- the coordinates of the initial point of the grid (by default the bottom-left point of the bounding-box covering the French metropolitan territory: $\text{N }42.332777°$ / $\text{W }4.795555$);
+- the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }42.332777°$ / $\text{W }4.795555$);
 - the size and scale of the grid, eg. `200m`, `1km`, ...;
 - the projection system (default: `WGS84`).
 
 Below are the calculation bases.
+
+### Geographic Information System (GIS) computations
 
 #### <u>Latitude</u>
 
@@ -61,7 +63,29 @@ where
 - $latitude$ is the starting point expressed in radians, eg. $45° = \frac{\pi}{4}$;
 - you may replace $111000$ by the precise result of the latitude formula above, eg. $111131.777413777$ at latitude $N 45°$.
 
-With those formulas, one is now able to build a full system placing any GPS coordinates into a unique "carreau". This library implements one way to do it.
+#### <u>XY coordinates</u>
+
+The UTM projection would be used to handle XY coordinates with the central longitude $\lambda_0$ being automatically calculated for the UTM zone with the longitude of the searched point, _eg. $-3°$ for the UTM zone `30T` covering France from $W 6°$ to $0°$._
+
+The following data and formula would be used in that case: _eg. for `WGS84`_
+- $a = 6378137$
+- $e = 0.0818191908426$
+- $k_0 = 0.9996$
+- $\varphi = latitude \times \frac{\pi}{180}$
+- $\lambda = longitude \times \frac{\pi}{180}$
+- $N = \frac{a}{\sqrt{1 - e^2\sin^2(\phi)}}$
+- $T = \tan^2(\varphi)$
+- $C = \frac{e^2\cos^2(\varphi)}{1 - e^2}$
+- $A = (\lambda - \lambda_0)\cos(\varphi)$
+- $M = a \left( (1 - \frac{e^2}{4} - \frac{3 e^4}{64} - \frac{5 e^6}{256}) \varphi - (\frac{3 e^2}{8} + \frac{3 e^4}{32} + \frac{45 e^6}{1024}) \sin(2 \varphi) + (\frac{15 e^4}{256} + \frac{45 e^6}{1024}) \sin(4 \varphi) - (\frac{35 e^6}{3072}) \sin(6 \varphi) \right)$
+
+One can now compute the XY coordinates as follows:
+- $X = k_0 \left( N ( A + \frac{(1 - T + C) A^3}{6} + \frac{(5 - 18 T + T^2 + 72 C - 58 e^2) A^5}{120} ) \right) + 500000$
+- $Y = k_0 \left( M + N \tan(\varphi) ( \frac{A^2}{2} + \frac{(5 - T + 9 C + 4 C^2) A^4}{24} + \frac{(61 - 58 T + T^2 + 600 C - 330 e^2) A^6}{720} ) \right)$
+
+_NB: If the searched point is in the south, add $1,0000,000$ to $Y$ to avoid negative coordinates._
+
+With all these formulas, one is now able to build a full system placing any GPS or XY coordinates into a unique "carreau". This library implements one way to do it.
 
 
 ### Install
@@ -83,10 +107,10 @@ pip install gridding-py
 
 To get the "carreau" ID from GPS coordinates:
 ```python
-from gridding import METER, WGS84, Grid, Point, Resolution
+from gridding import METER, WGS84, GPSCoordinates, Grid, Resolution
 
 grid = Grid(
-    Point(42.332777, -4.795555),
+    GPSCoordinates(42.332777, -4.795555),
     Resolution(200, METER),
     WGS84,
 )
@@ -102,6 +126,14 @@ carreau = grid.from_address("9 boulevard Gouvion Saint-Cyr 75017 Paris", FR)
 print(f"This address belongs to the carreau with ID: {carreau}")
 ```
 
+To get it from X/Y coordinates:
+```python
+from gridding import XYCoordinates
+
+my_point = XYCoordinates()
+carreau = grid.from_xy(my_point)
+print(f"This point belongs to the carreau with ID: {carreau}")
+```
 
 ### Tests
 
