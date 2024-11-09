@@ -118,10 +118,10 @@ pip install gridding-py
 
 To get the "carreau" ID from GPS coordinates:
 ```python
-from gridding import METER, WGS84, GPSCoordinates, Grid, Resolution
+from gridding import METER, WGS84, GPS, Grid, Resolution
 
 grid = Grid(
-    GPSCoordinates(42.332777, -4.795555),
+    GPS(-4.795555, 42.332777),
     Resolution(200, METER),
     WGS84(),
 )
@@ -139,9 +139,9 @@ print(f"This address belongs to the carreau with ID: {carreau}")
 
 To get it from X/Y coordinates:
 ```python
-from gridding import XYCoordinates
+from gridding import UTM, XY
 
-my_point = XYCoordinates()
+my_point = XY(647872.07, 5110548.44, UTM(WGS84()))
 carreau = grid.from_xy(my_point)
 print(f"This point belongs to the carreau with ID: {carreau}")
 ```
