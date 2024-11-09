@@ -2,4 +2,5 @@
 
 __version__ = "0.1.0"
 
+from .gis import *
 from .grid import *
