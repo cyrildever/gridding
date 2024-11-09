@@ -1,0 +1,13 @@
+from unittest import TestCase
+
+from gridding import KILOMETER, METER, Resolution
+
+
+class TestResolution(TestCase):
+    def test_to_string(self):
+        res = Resolution(200, METER)
+        self.assertEqual(res.to_string(), "RES200m")
+        res = Resolution(1, KILOMETER)
+        self.assertEqual(res.to_string(), "RES1km")
+        with self.assertRaises(Exception):
+            Resolution(56, "dl")

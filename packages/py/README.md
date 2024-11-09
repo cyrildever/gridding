@@ -11,7 +11,7 @@ This is a Python library implementing the "carroyage" for geographical data.
 
 ### Motivation
 
-In order to be able to make analysis in the more granular level of the "carreau", this provides an easy reference to building custom grids by allowing to assign a unique "carreau" ID to a geographical coordinate (latitude, longitude) or a French postal address.
+In order to be able to make analysis in the more granular level of the "carreau", this provides an easy reference to building custom grids by allowing to assign a unique tile / "carreau" ID to a geographical coordinate (latitude, longitude) or a French postal address.
 
 Indeed, the result of the computation gives the ID according to the EU directive INSPIRE in the following format:
 `WGS84|RES200m|N2471400|E0486123`
@@ -48,7 +48,7 @@ where
   (in `WGS84`, $b = 6356752.3142$)
 - $latitude$ is the latitude of the point in radians.
 
-From here, one can compute the degree in latitude for any size of "carreau", eg. in `WGS84`, a "carreau" of height $200\text{ m} \approx 0.001796°$:
+From here, one can compute the degree in latitude for any size of tile / "carreau", eg. in `WGS84`, a "carreau" of height $200\text{ m} \approx 0.001796°$:
 
 $$
 \Delta latitude = \frac{distance}{D_{lat}}
@@ -116,7 +116,7 @@ $ pip install build twine
 pip install gridding-py
 ```
 
-To get the "carreau" ID from GPS coordinates:
+To get the tile / "carreau" ID from GPS coordinates:
 ```python
 from gridding import METER, WGS84, GPS, Grid, Resolution
 
