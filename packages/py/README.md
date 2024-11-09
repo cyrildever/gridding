@@ -121,8 +121,8 @@ To get the tile / "carreau" ID from GPS coordinates:
 from gridding import METER, WGS84, GPS, Grid, Resolution
 
 grid = Grid(
-    GPS(-4.795555, 42.332777),
     Resolution(200, METER),
+    GPS(-4.795555, 42.332777),
     WGS84(),
 )
 carreau = grid.from_gps(my_point)
