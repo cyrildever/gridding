@@ -141,7 +141,7 @@ To get it from X/Y coordinates:
 ```python
 from gridding import UTM, XY
 
-my_point = XY(647872.07, 5110548.44, UTM(WGS84()))
+my_point = XY(647872.07, 5110548.44, "UTM", "WGS84")
 carreau = grid.from_xy(my_point)
 print(f"This point belongs to the carreau with ID: {carreau}")
 ```

@@ -39,3 +39,24 @@ class GPS(Coordinates):
 
     def z(self) -> None | float:
         return None
+
+
+class XY(Coordinates):
+    """
+    Implements the X/Y coordinates system, naming the associated projection and geodesic systems (defaults to UTM with WGS84)
+    """
+
+    def __init__(self, x: float, y: float, projection="UTM", gis="WGS84"):
+        self._x = x
+        self._y = y
+        self.projection = projection
+        self.gis = gis
+
+    def x(self) -> float:
+        return self._x
+
+    def y(self) -> float:
+        return self._y
+
+    def z(self) -> None | float:
+        return None
