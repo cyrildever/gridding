@@ -152,8 +152,7 @@ For now, only the `WGS-84` system is available and can be used in conjunction wi
 ### Tests
 
 ```console
-$ pip install -e .
-$ python3 -m unittest discover
+$ pip install -e . && python3 -m unittest discover
 ```
 
 
