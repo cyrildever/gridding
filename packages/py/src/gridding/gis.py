@@ -56,6 +56,12 @@ class GIS:
         """
         pass
 
+    def name(self) -> str:
+        """
+        Returns the code name of the GIS
+        """
+        pass
+
 
 class WGS84(GIS):
     """
@@ -114,3 +120,6 @@ class WGS84(GIS):
             if longitude > 0
             else math.radians(math.ceil(longitude / 6) * 6 - 3)
         )
+
+    def name(self) -> str:
+        return "WGS84"

@@ -28,3 +28,6 @@ class TestWGS84(TestCase):
         self.assertEqual(radians, math.radians(3))
         radians = self.gis.get_lambda0(-7)
         self.assertEqual(radians, math.radians(-9))
+
+    def test_name(self):
+        self.assertEqual(self.gis.name(), "WGS84")

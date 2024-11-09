@@ -5,19 +5,19 @@ class Coordinates:
 
     def x(self) -> float:
         """
-        Returns the "horizontal" coordinate, eg. longitude, X, width, ...
+        Returns the "horizontal" coordinate, eg. longitude, X, width, left/right...
         """
         pass
 
     def y(self) -> float:
         """
-        Returns the "vertical" coordinate, eg. latitude, Y, height, ...
+        Returns the "vertical" coordinate, eg. latitude, Y, height, top/bottom...
         """
         pass
 
     def z(self) -> None | float:
         """
-        Returns the third dimension if any, eg. altitude, Z, depth, ...
+        Returns the third dimension if any, eg. altitude, Z, depth, up/down...
         """
         pass
 

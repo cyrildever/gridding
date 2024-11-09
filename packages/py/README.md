@@ -139,7 +139,7 @@ print(f"This address belongs to the carreau with ID: {carreau}")
 
 To get it from X/Y coordinates:
 ```python
-from gridding import UTM, XY
+from gridding import XY
 
 my_point = XY(647872.07, 5110548.44, "UTM", "WGS84")
 carreau = grid.from_xy(my_point)
