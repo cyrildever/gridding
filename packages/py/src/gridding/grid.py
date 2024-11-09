@@ -51,12 +51,33 @@ class Grid:
         """
         Returns the tile ID from the passed GPS coordinates, eg. `WGS84|RES200m|N2471400|E0486123`
         """
+        side = self._get_side_in_meters()
+
         # First, search along latitude
+        current_y = self.pivot.y()
+        previous_y = current_y
+        if current_y < point.y():
+            up = self.system.delta_latitude(side, current_y)
+            while point.y() > current_y:
+                previous_y = current_y
+                current_y += up
+                up = self.system.delta_latitude(side, current_y)
+        else:
+            raise Exception("Find another pivot that remains the bottom point")
 
         # Then, search along longitude
+        current_x = self.pivot.x()
+        previous_x = current_x
+        if current_x < point.x():
+            left = self.system.delta_longitude(side, current_x, current_y)
+            while point.x() > current_x:
+                previous_x = current_x
+                current_x += left
+        else:
+            raise Exception("Find another pivot that remains the left point")
 
         # Finally, build code
-        return self._get_code(point)  # DEBUG
+        return self._get_code(GPS(previous_x, previous_y))
 
     # Private methods
 
@@ -73,3 +94,12 @@ class Grid:
         return "|".join(
             [self.system.name(), self.resolution.to_string(), f"{ns}{y}", f"{we}{x}"]
         )
+
+    def _get_side_in_meters(self) -> float:
+        """
+        Returns the grid side size in meters
+        """
+        if self.resolution.unit == KILOMETER:
+            return self.resolution.size * 1000.0
+        else:
+            return self.resolution.size
