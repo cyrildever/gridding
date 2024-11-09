@@ -48,7 +48,14 @@ where
   (in `WGS84`, $b = 6356752.3142$)
 - $latitude$ is the latitude of the point in radians.
 
-From here, one can compute the degree in latitude for any size of "carreau", eg. in `WGS84`, a "carreau" of height $200\text{ m} \approx 0.001796°$.
+From here, one can compute the degree in latitude for any size of "carreau", eg. in `WGS84`, a "carreau" of height $200\text{ m} \approx 0.001796°$:
+
+$$
+\Delta latitude = \frac{distance}{D_{lat}}
+$$
+where
+- $distance$ is the vertical distance to convert in degrees of latitude, eg. $200$;
+- $D_{lat}$ is the result of the computation above around the given $latitude$.
 
 #### <u>Longitude</u>
 
@@ -56,12 +63,16 @@ The variation of longitude as a function of latitude is calculated by taking int
 
 In `WGS84`, the formula that allows one to calculate the distance corresponding to a degree of longitude as a function of a latitude is the following:
 $$
-\Delta{longitude} = \frac{distance}{111000 \times \cos(latitude)}
+\Delta{longitude} = \frac{distance}{D_{lon} \times \cos(latitude)}
 $$
 where
 - $distance$ is the horizontal distance to convert in degrees of longitude, eg. $200$;
 - $latitude$ is the starting point expressed in radians, eg. $45° = \frac{\pi}{4}$;
-- you may replace $111000$ by the precise result of the latitude formula above, eg. $111131.777413777$ at latitude $N 45°$.
+- $D_{lon}$ is the result of the computation below at the given $latitude$:
+
+$$
+D_\text{lon} = \pi \cdot a \cdot \cos(\text{latitude}) \cdot \frac{1}{180} \cdot \frac{1}{\sqrt{1 - e^2 \sin^2(\text{latitude})}}
+$$
 
 #### <u>XY coordinates</u>
 
@@ -83,7 +94,7 @@ One can now compute the XY coordinates as follows:
 - $X = k_0 \left( N ( A + \frac{(1 - T + C) A^3}{6} + \frac{(5 - 18 T + T^2 + 72 C - 58 e^2) A^5}{120} ) \right) + 500000$
 - $Y = k_0 \left( M + N \tan(\varphi) ( \frac{A^2}{2} + \frac{(5 - T + 9 C + 4 C^2) A^4}{24} + \frac{(61 - 58 T + T^2 + 600 C - 330 e^2) A^6}{720} ) \right)$
 
-_NB: If the searched point is in the south, add $1,0000,000$ to $Y$ to avoid negative coordinates._
+_NB: If the searched point is in the south, add $10,000,000$ to $Y$ to avoid negative coordinates._
 
 With all these formulas, one is now able to build a full system placing any GPS or XY coordinates into a unique "carreau". This library implements one way to do it.
 
@@ -112,7 +123,7 @@ from gridding import METER, WGS84, GPSCoordinates, Grid, Resolution
 grid = Grid(
     GPSCoordinates(42.332777, -4.795555),
     Resolution(200, METER),
-    WGS84,
+    WGS84(),
 )
 carreau = grid.from_gps(my_point)
 print(f"This point belongs to the carreau with ID: {carreau}")
@@ -134,6 +145,9 @@ my_point = XYCoordinates()
 carreau = grid.from_xy(my_point)
 print(f"This point belongs to the carreau with ID: {carreau}")
 ```
+
+For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
+
 
 ### Tests
 
