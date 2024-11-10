@@ -133,7 +133,7 @@ To get it from a French postal address:
 ```python
 from gridding import FR
 
-carreau = grid.from_address("9 boulevard Gouvion Saint-Cyr 75017 Paris", FR)
+carreau = grid.from_address("9 boulevard Gouvion Saint-Cyr 75017 Paris", FR())
 print(f"This address belongs to the carreau with ID: {carreau}")
 ```
 
