@@ -9,7 +9,7 @@ class TestGrid(TestCase):
     def test_from_address(self):
         code = self.grid.from_address(
             " 9, boulevard Gouvion Saint-Cyr - 75017 Paris",
-            FR(filepath="../../data/fr_address_repository.csv"),
+            FR(filepath="../../data/fr_address_repository_test.csv"),
         )
         self.assertEqual(code, "WGS84|RES200m|N4888466|E0228972")
 

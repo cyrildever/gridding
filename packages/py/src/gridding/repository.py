@@ -76,7 +76,7 @@ class FR(PostalAddress):
         except Exception as e:
             print(
                 """Unable to locate the CSV file: make sure it exists.
-You may download the default file (https://github.com/cyrildever/gridding/data/fr_address_repository.zip)
+You may download the default file (https://github.com/cyrildever/gridding/data/fr_address_repository.csv.gz)
 and unzip it under a './data/' directory at root."""
             )
             raise e
