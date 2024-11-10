@@ -1,1 +1,2 @@
 exclude publish.sh
+include src/gridding/utils/fr_dictionary.txt

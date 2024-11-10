@@ -33,17 +33,15 @@ class Grid:
     - the geodesic system to use (defaults to `WGS84`).
     """
 
-    def __init__(self, resolution: Resolution, pivot: GPS = None, system: GIS = None):
+    def __init__(
+        self,
+        resolution: Resolution,
+        pivot: GPS = GPS(-4.795555, 42.332777),
+        system: GIS = WGS84(),
+    ):
         self.resolution = resolution
-        if pivot:
-            self.pivot = pivot
-        else:
-            # Metropolitan France bounding box's bottom-left
-            self.pivot = GPS(-4.795555, 42.332777)
-        if system:
-            self.system = system
-        else:
-            self.system = WGS84()
+        self.pivot = pivot
+        self.system = system
 
     def from_gps(self, point: GPS) -> str:
         """
