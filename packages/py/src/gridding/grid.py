@@ -30,12 +30,10 @@ class Grid:
     A Grid is defined by:
     - a resolution: the size and unit to use for one tile / "carreau";
     - its pivot: the bottom-left corner of the bounding box covered (defaults to metropolitan France's);
-    - the geodesic system to use (default to `WGS84`).
+    - the geodesic system to use (defaults to `WGS84`).
     """
 
-    def __init__(
-        self, resolution: Resolution, pivot: Coordinates = None, system: GIS = None
-    ):
+    def __init__(self, resolution: Resolution, pivot: GPS = None, system: GIS = None):
         self.resolution = resolution
         if pivot:
             self.pivot = pivot
