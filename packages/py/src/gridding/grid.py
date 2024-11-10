@@ -1,6 +1,6 @@
 import math
 
-from gridding import Coordinates, GIS, GPS, WGS84
+from gridding import GIS, GPS, PostalAddress, WGS84
 
 KILOMETER = "km"
 METER = "m"
@@ -42,6 +42,13 @@ class Grid:
         self.resolution = resolution
         self.pivot = pivot
         self.system = system
+
+    def from_address(self, address: str, repository: PostalAddress) -> str:
+        """
+        Returns the tile ID from the passed full address, eg. `WGS84|RES200m|N2471400|E0486123`
+        """
+        point = repository.address2gps(address)
+        return self.from_gps(point)
 
     def from_gps(self, point: GPS) -> str:
         """

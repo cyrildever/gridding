@@ -9,11 +9,11 @@ class Repository:
     Defines the interface of a repository
     """
 
-    def get_filepath(self) -> str:
+    def csv_filepath(self) -> str:
         """
         Get the path to the CSV file serving as the repository
 
-        This file must contain data in the following format per line:
+        In order to be correctly unpacked, it must contain data in the following format per line:
         &lt;hexadecimal hash of normalized data&gt;,&lt;latitude&gt;,&lt;longitude&gt;
 
         IMPORTANT:
@@ -89,5 +89,5 @@ and unzip it under a './data/' directory at root."""
     def gps2address(self, coordinates: GPS, directory: dict) -> str:
         raise Exception("not implement yet")
 
-    def get_filepath(self) -> str:
+    def csv_filepath(self) -> str:
         return self.filepath
