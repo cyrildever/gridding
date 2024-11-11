@@ -4,45 +4,31 @@ from datetime import datetime
 
 from gridding import GPS, Grid, hash, METER, Normalizer, Resolution, string2bytearray
 
-# Usage:
-#   $ python3 build_fr_address.py -f"../../data/adresses-france.csv" -r -d -g
-#
-# Beforehand, for France, download into the ./data/ folder the latest CSV file coming from https://adresse.data.gouv.fr/donnees-nationales
-# It's a 26,048,452 lines file as of November 10th, 2024.
-#
-# IMPORTANT: Use the `-g` operator with caution as it's heavily time- and resources-consuming (about 580Hz).
-#
-# @see https://github.com/BaseAdresseNationale/adresse.data.gouv.fr/blob/master/public/schemas/adresses-csv.md
 
+def process(args):
+    """
+    Build the different source files for the app
 
-if __name__ == "__main__":
-    arg_parser = argparse.ArgumentParser()
-    arg_parser.add_argument(
-        "-f", "--file", help="The source CSV file to use", required=True
-    )
-    arg_parser.add_argument(
-        "-r",
-        "--repository",
-        action=argparse.BooleanOptionalAction,
-        help="Add to generate repository",
-    )
-    arg_parser.add_argument(
-        "-d",
-        "--dictionary",
-        action=argparse.BooleanOptionalAction,
-        help="Add to generate dictionary",
-    )
-    arg_parser.add_argument(
-        "-g",
-        "--grid",
-        action=argparse.BooleanOptionalAction,
-        help="Add to generate address grid / 'carreaux'",
-    )
-    args = arg_parser.parse_args()
+    Arguments
+    ---------
+    -r --repository
+        add flag to get the repository file
+    -d --dictionary
+        add flag to get the dictionary file
+    -g --grid
+        add flag to get the resulting grid file
 
-    if not args.file:
-        raise Exception("Missing mandatory file path")
+    Usage
+    -----
+    $ python3 build_fr_address.py -f "../../data/adresses-france.csv" -r -d -g
 
+    Beforehand, for France, download into the ./data/ folder the latest CSV file coming from https://adresse.data.gouv.fr/donnees-nationales
+    _(it's a 26,048,452 lines file as of November 10th, 2024)_
+
+    **IMPORTANT**: Use the `-g` operator with caution as it's heavily time- and resources-consuming (about 580Hz).
+
+    @see https://github.com/BaseAdresseNationale/adresse.data.gouv.fr/blob/master/public/schemas/adresses-csv.md
+    """
     nb = 0
     normalizer = Normalizer()
 
@@ -102,3 +88,34 @@ if __name__ == "__main__":
                 continue
 
     print(f"{datetime.now().isoformat()} - Job terminated: {nb} lines written.")
+
+
+if __name__ == "__main__":
+    arg_parser = argparse.ArgumentParser()
+    arg_parser.add_argument(
+        "-f", "--file", help="The source CSV file to use", required=True
+    )
+    arg_parser.add_argument(
+        "-r",
+        "--repository",
+        action=argparse.BooleanOptionalAction,
+        help="Add to generate repository",
+    )
+    arg_parser.add_argument(
+        "-d",
+        "--dictionary",
+        action=argparse.BooleanOptionalAction,
+        help="Add to generate dictionary",
+    )
+    arg_parser.add_argument(
+        "-g",
+        "--grid",
+        action=argparse.BooleanOptionalAction,
+        help="Add to generate address grid / 'carreaux'",
+    )
+    args = arg_parser.parse_args()
+
+    if not args.file:
+        raise Exception("Missing mandatory file path")
+
+    process(args)
