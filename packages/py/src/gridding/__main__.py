@@ -1,6 +1,6 @@
 import argparse
 
-from gridding import GPS, Grid, Resolution
+from gridding import GPS, Grid, hash, Resolution, string2bytearray
 
 
 def main(args):
@@ -15,6 +15,8 @@ def main(args):
         the latitude in decimal degrees
     -r --resolution: str
         the grid resolution, eg. `200m`
+    -o --obfuscate
+        add flag to get a hashed result
 
     Usage
     -----
@@ -24,19 +26,29 @@ def main(args):
     grid = Grid(resolution)
     longitude = float(args.longitude.replace(",", "."))
     latitude = float(args.latitude.replace(",", "."))
-    print(grid.from_gps(GPS(longitude, latitude)))
+    carreau = grid.from_gps(GPS(longitude, latitude))
+    if args.obfuscate:
+        print(hash(string2bytearray(carreau)).hex())
+    else:
+        print(carreau)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-x", "--longitude", help="The longitude in decimal degrees", required=True
+        "-x", "--longitude", help="the longitude in decimal degrees", required=True
     )
     parser.add_argument(
-        "-y", "--latitude", help="The latitude in decimal degrees", required=True
+        "-y", "--latitude", help="the latitude in decimal degrees", required=True
     )
     parser.add_argument(
-        "-r", "--resolution", help="The grid resolution, eg. '200m'", required=True
+        "-r", "--resolution", help="the grid resolution, eg. '200m'", required=True
+    )
+    parser.add_argument(
+        "-o",
+        "--obfuscate",
+        help="add to return a hashed result (default: no)",
+        action=argparse.BooleanOptionalAction,
     )
     args = parser.parse_args()
 

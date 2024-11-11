@@ -116,6 +116,8 @@ $ pip install build twine
 pip install gridding-py
 ```
 
+#### 1) <u>Module</u>
+
 To get the tile / "carreau" ID from GPS coordinates:
 ```python
 from gridding import METER, WGS84, GPS, Grid, Resolution
@@ -148,15 +150,24 @@ print(f"This X/Y point belongs to the carreau with ID: {carreau}")
 
 For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
 
-You may also use the main script to get the "carreau" from some GPS coordinates directly in a terminal, eg.
-```console
-$ python3 -m gridding -x <value> -y <value> -r 200m
-```
-which is equivalent to:
-```console
-$ python3 -m gridding --longitude <value> --latitude <value> --resolution 200m
-```
+#### 2) <u>Script</u>
 
+You may also use the main script to get the "carreau" from some GPS coordinates directly in a terminal, eg.
+```
+usage: python3 -m gridding [-h] -x LONGITUDE -y LATITUDE -r RESOLUTION [-o | --obfuscate | --no-obfuscate]
+
+options:
+  -h, --help            show this help message and exit
+  -x LONGITUDE, --longitude LONGITUDE
+                        the longitude in decimal degrees
+  -y LATITUDE, --latitude LATITUDE
+                        the latitude in decimal degrees
+  -r RESOLUTION, --resolution RESOLUTION
+                        the grid resolution, eg. '200m'
+  -o, --obfuscate, --no-obfuscate
+                        add to return a hashed result (default: no)
+```
+_NB: The optional obfuscated result is a unique SHA-256 hexadecimal string._
 
 ### Tests
 
