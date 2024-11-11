@@ -23,7 +23,7 @@ that could be decomposed as a pipe-separated string with:
   * its longitude, eg. `E0486123` for $\text{E }4.861230°$.
 
 It would need as input parameters:
-- the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }42.332777°$ / $\text{W }4.795555$);
+- the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }41.316666°$ / $\text{W }5.151111$);
 - the size and scale of the grid, eg. `200m`, `1km`, ...;
 - the projection system (default: `WGS84`).
 
@@ -122,7 +122,7 @@ from gridding import METER, WGS84, GPS, Grid, Resolution
 
 grid = Grid(
     Resolution(200, METER),
-    GPS(-4.795555, 42.332777),
+    GPS(-5.151111, 41.316666),
     WGS84(),
 )
 carreau = grid.from_gps(my_point)
