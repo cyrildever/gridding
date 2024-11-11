@@ -36,23 +36,23 @@ Below are the calculation bases.
 In `WGS84`, one degree of latitude is almost equivalent to $111\text{ km}$ everywhere on Earth.
 
 The distance in meter, $D_{lat}$, for one degree in latitude is given by the following formula:
-$$
+```math
 D_{lat} = \pi \cdot \frac{a (1 - e^2)}{(1 - e^2 \sin^2(\text{latitude}))^{3/2}} \times \frac{1}{180}
-$$
+```
 where
 - $a$ is the semi-major axis of the Earth's ellipsoid (in `WGS84`, $a = 6378137$);
 - $e$ is the excentricity of the ellipsoid, given by:
-  $$
+  ```math
   e = \sqrt{1 - \frac{b^2}{a^2}}
-  $$
+  ```
   (in `WGS84`, $b = 6356752.3142$)
 - $latitude$ is the latitude of the point in radians.
 
 From here, one can compute the degree in latitude for any size of tile / "carreau", eg. in `WGS84`, a "carreau" of height $200\text{ m} \approx 0.001796°$:
 
-$$
+```math
 \Delta latitude = \frac{distance}{D_{lat}}
-$$
+```
 where
 - $distance$ is the vertical distance to convert in degrees of latitude, eg. $200$;
 - $D_{lat}$ is the result of the computation above around the given $latitude$.
@@ -62,17 +62,17 @@ where
 The variation of longitude as a function of latitude is calculated by taking into account the decrease in the distance between the meridians as one moves away from the equator. This decrease is due to the fact that the Earth is spherical.
 
 In `WGS84`, the formula that allows one to calculate the distance corresponding to a degree of longitude as a function of a latitude is the following:
-$$
+```math
 \Delta{longitude} = \frac{distance}{D_{lon} \times \cos(latitude)}
-$$
+```
 where
 - $distance$ is the horizontal distance to convert in degrees of longitude, eg. $200$;
 - $latitude$ is the starting point expressed in radians, eg. $45° = \frac{\pi}{4}$;
 - $D_{lon}$ is the result of the computation below at the given $latitude$:
 
-$$
+```math
 D_\text{lon} = \pi \cdot a \cdot \cos(\text{latitude}) \cdot \frac{1}{180} \cdot \frac{1}{\sqrt{1 - e^2 \sin^2(\text{latitude})}}
-$$
+```
 
 #### <u>XY coordinates</u>
 

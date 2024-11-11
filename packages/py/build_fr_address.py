@@ -8,7 +8,7 @@ from gridding import GPS, Grid, hash, METER, Normalizer, Resolution, string2byte
 #   $ python3 build_fr_address.py -f"../../data/adresses-france.csv" -r -d -g
 #
 # Beforehand, for France, download into the ./data/ folder the latest CSV file coming from https://adresse.data.gouv.fr/donnees-nationales
-# It's a 26,048,452 lines file as of November 2024.
+# It's a 26,048,452 lines file as of November 10th, 2024.
 #
 # IMPORTANT: Use the `-g` operator with caution as it's heavily time- and resources-consuming
 #
