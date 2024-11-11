@@ -56,12 +56,14 @@ if __name__ == "__main__":
     ) as dico, (
         open("fr_address_grid.csv", "w") if args.grid else nullcontext
     ) as carreaux:
-        str.format(
-            "%s - Start building:%s%s%s",
-            datetime.now().isoformat(),
-            "\n\t- repository" if args.repository else "",
-            "\n\t- dictionary" if args.dictionary else "",
-            "\t\n- grid" if args.grid else "",
+        print(
+            str.format(
+                "{} - Start building:{}{}{}",
+                datetime.now().isoformat(),
+                "\n\t- repository" if args.repository else "",
+                "\n\t- dictionary" if args.dictionary else "",
+                "\n\t- grid" if args.grid else "",
+            )
         )
         for line in input:
             try:
