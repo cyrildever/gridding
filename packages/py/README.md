@@ -148,6 +148,15 @@ print(f"This X/Y point belongs to the carreau with ID: {carreau}")
 
 For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
 
+You may also use the main script to get the "carreau" from some GPS coordinates directly in a terminal, eg.
+```console
+$ python3 -m gridding -x <value> -y <value> -r 200m
+```
+which is equivalent to:
+```console
+$ python3 -m gridding --longitude <value> --latitude <value> --resolution 200m
+```
+
 
 ### Tests
 
