@@ -91,9 +91,9 @@ class Grid:
         NB: only 5 digits are kept in the decimal degree used
         """
         ns = "N" if bottom_left.y() >= 0 else "S"
-        y = "%07d" % math.ceil(bottom_left.y() * 100000)
+        y = "%07d" % math.ceil(abs(bottom_left.y()) * 100000)
         we = "E" if bottom_left.x() >= 0 else "W"
-        x = "%07d" % math.ceil(bottom_left.x() * 100000)
+        x = "%07d" % math.ceil(abs(bottom_left.x()) * 100000)
         return "|".join(
             [self.system.name(), self.resolution.to_string(), f"{ns}{y}", f"{we}{x}"]
         )
