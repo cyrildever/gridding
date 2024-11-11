@@ -35,7 +35,7 @@ if __name__ == "__main__":
                     hashed = hash(string2bytearray(normalized)).hex()
                     gps = GPS(float(parts[12]), float(parts[13]))
                     output.write(f"{hashed},{gps.y()},{gps.x()}\n")
-                    dic.write(f"{hashed},{normalized}")
+                    dic.write(f"{hashed},{normalized}\n")
                     nb += 1
                     if nb % 100000 == 0:
                         print(f"100,000 new lines written. Keep working...")

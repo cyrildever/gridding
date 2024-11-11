@@ -12,8 +12,8 @@ $ python3 build_repo.py -f="<path/to/>adresses-france.csv"
 
 3) Save and compress the two generated files:
 ```console
-$ gzip -v -9 fr_address_dictionary.csv && mv fr_address_dictionary.csv.gz ../../data/
-$ gzip -v -9 fr_address_repository.csv && mv fr_address_repository.csv.gz ../../data/
+$ gzip -9 fr_address_dictionary.csv && mv fr_address_dictionary.csv.gz ../../data/
+$ gzip -9 fr_address_repository.csv && mv fr_address_repository.csv.gz ../../data/
 ```
 
 
