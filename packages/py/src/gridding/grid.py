@@ -11,6 +11,15 @@ class Resolution:
     Defines the resolution of a tile / "carreau", eg. `200m`
     """
 
+    @staticmethod
+    def FromString(value: str):
+        if "km" in value:
+            unit = KILOMETER
+        else:
+            unit = METER
+        size = int(value.replace(unit, ""))
+        return Resolution(size, unit)
+
     def __init__(self, size: int, unit: str):
         self.size = size
         if unit == KILOMETER or unit == METER:

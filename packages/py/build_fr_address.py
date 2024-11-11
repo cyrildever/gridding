@@ -10,7 +10,7 @@ from gridding import GPS, Grid, hash, METER, Normalizer, Resolution, string2byte
 # Beforehand, for France, download into the ./data/ folder the latest CSV file coming from https://adresse.data.gouv.fr/donnees-nationales
 # It's a 26,048,452 lines file as of November 10th, 2024.
 #
-# IMPORTANT: Use the `-g` operator with caution as it's heavily time- and resources-consuming (less than 1kHz).
+# IMPORTANT: Use the `-g` operator with caution as it's heavily time- and resources-consuming (about 580Hz).
 #
 # @see https://github.com/BaseAdresseNationale/adresse.data.gouv.fr/blob/master/public/schemas/adresses-csv.md
 
