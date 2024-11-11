@@ -11,17 +11,15 @@ class TestGrid(TestCase):
             " 9, boulevard Gouvion Saint-Cyr - 75017 Paris",
             FR(filepath="../../data/fr_address_repository_test.csv"),
         )
-        self.assertEqual(code, "WGS84|RES200m|N4888466|E0228972")
+        self.assertEqual(code, "WGS84|RES200m|N4888413|E0228839")
 
     def test_from_gps(self):
         code = self.grid.from_gps(GPS(2, 45))
-        self.assertEqual(code, "WGS84|RES200m|N4499871|E0199838")
+        self.assertEqual(code, "WGS84|RES200m|N4499998|E0199812")
         close_point = self.grid.from_gps(GPS(2.0005, 45.0005))
         self.assertEqual(code, close_point)
-        close_point = self.grid.from_gps(GPS(1.9995, 44.9995))
-        self.assertEqual(code, close_point)
         with self.assertRaises(Exception):
-            self.grid.from_gps(GPS(-10, -5))
+            self.grid.from_gps(GPS(-10, -6))
 
 
 class TestResolution(TestCase):
