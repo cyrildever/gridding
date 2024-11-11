@@ -17,10 +17,10 @@ Indeed, the result of the computation gives the ID according to the EU directive
 `WGS84|RES200m|N2471400|E0486123`
 that could be decomposed as a pipe-separated string with:
 - the projection system, eg. `WGS84`;
-- the resolution of the grid, ie. the size of the square, eg. `200m` for $200\text{ m}$;
+- the resolution of the grid, ie. the size of the square, eg. `RES200m` for $200\text{ m}$;
 - the bottom-left point of the grid's bounding box defined by:
-  * its latitude in decimal degrees, eg. `N2471400` for $\text{N }24.71400°$;
-  * its longitude, eg. `E0486123` for $\text{E }4.86123°$.
+  * its latitude in decimal degrees, eg. `N2471400` for $\text{N }24.714000°$;
+  * its longitude, eg. `E0486123` for $\text{E }4.861230°$.
 
 It would need as input parameters:
 - the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }42.332777°$ / $\text{W }4.795555$);
@@ -126,7 +126,7 @@ grid = Grid(
     WGS84(),
 )
 carreau = grid.from_gps(my_point)
-print(f"This point belongs to the carreau with ID: {carreau}")
+print(f"This GPS point belongs to the carreau with ID: {carreau}")
 ```
 
 To get it from a French postal address:
@@ -143,7 +143,7 @@ from gridding import XY
 
 my_point = XY(647872.07, 5110548.44, "UTM", "WGS84")
 carreau = grid.from_xy(my_point)
-print(f"This point belongs to the carreau with ID: {carreau}")
+print(f"This X/Y point belongs to the carreau with ID: {carreau}")
 ```
 
 For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
