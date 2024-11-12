@@ -19,7 +19,11 @@
     "geographical",
     "grid",
     "carreau",
-    "carroyage"
+    "carroyage",
+    "geodesic",
+    "tile",
+    "wgs84",
+    "utm"
   ],
   "license": "MIT",
   "author": "Cyril Dever <cdever@pep-s.com>",

@@ -1,0 +1,4 @@
+*.gz
+*.csv
+!fr_address_repository_test.csv
+
