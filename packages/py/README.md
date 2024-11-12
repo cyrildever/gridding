@@ -116,6 +116,8 @@ $ pip install build twine
 pip install gridding-py
 ```
 
+If you want to use the `from_address()` feature, you need to build or upload the [address repository](https://huggingface.co/datasets/cyrildever/gridding/blob/main/fr_address_repository.csv.gz).
+
 #### 1) <u>Module</u>
 
 To get the tile / "carreau" ID from GPS coordinates:
