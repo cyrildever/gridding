@@ -73,7 +73,7 @@ def process(args):
                             if dico:
                                 dico.write(f"{hashed},{full_address}\n")
                             if carreaux:
-                                carreau = grid.from_gps(gps)
+                                carreau, _ = grid.from_gps(gps)
                                 carreaux.write(f"{hashed},{carreau}\n")
                             nb += 1
                             if nb % 10000 == 0:

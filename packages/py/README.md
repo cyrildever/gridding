@@ -78,7 +78,7 @@ D_\text{lon} = \pi \cdot a \cdot \cos(\text{latitude}) \cdot \frac{1}{180} \cdot
 
 #### <u>XY coordinates</u>
 
-The UTM projection would be used to handle XY coordinates with the central longitude $\lambda_0$ being automatically calculated for the UTM zone with the longitude of the searched point, _eg. $-3°$ for the UTM zone `30T` covering France from $W 6°$ to $0°$._
+The UTM projection would be used to handle XY coordinates with the central longitude $\lambda_0$ being automatically calculated for the UTM zone with the longitude of the searched point, _eg._ $-3°$ _for the UTM zone `30T` covering France from_ $W 6°$ _to_ $0°$.
 
 The following data and formula would be used in that case: _eg. for `WGS84`_
 - $a = 6378137$
@@ -96,7 +96,7 @@ One can now compute the XY coordinates as follows:
 - $X = k_0 \left( N ( A + \frac{(1 - T + C) A^3}{6} + \frac{(5 - 18 T + T^2 + 72 C - 58 e^2) A^5}{120} ) \right) + 500000$
 - $Y = k_0 \left( M + N \tan(\varphi) ( \frac{A^2}{2} + \frac{(5 - T + 9 C + 4 C^2) A^4}{24} + \frac{(61 - 58 T + T^2 + 600 C - 330 e^2) A^6}{720} ) \right)$
 
-_NB: If the searched point is in the south, add $10,000,000$ to $Y$ to avoid negative coordinates._
+_NB: If the searched point is in the south, add_ $10,000,000$ _to_ $Y$ _to avoid negative coordinates._
 
 With all these formulas, one is now able to build a full system placing any GPS or XY coordinates into a unique "carreau". This library implements one way to do it.
 
