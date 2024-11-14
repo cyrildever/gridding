@@ -17,6 +17,8 @@ def main(args):
         the grid resolution, eg. `200m`
     -o --obfuscate
         add flag to get a hashed result
+    -t --tile
+        add flag to return the tile coordinates
 
     Usage
     -----
@@ -26,11 +28,14 @@ def main(args):
     grid = Grid(resolution)
     longitude = float(args.longitude.replace(",", "."))
     latitude = float(args.latitude.replace(",", "."))
-    carreau = grid.from_gps(GPS(longitude, latitude))
-    if args.obfuscate:
-        print(hash(string2bytearray(carreau)).hex())
+    carreau, tile = grid.from_gps(GPS(longitude, latitude))
+    if args.tile:
+        print(tile.to_string())
     else:
-        print(carreau)
+        if args.obfuscate:
+            print(hash(string2bytearray(carreau)).hex())
+        else:
+            print(carreau)
 
 
 if __name__ == "__main__":
@@ -48,6 +53,12 @@ if __name__ == "__main__":
         "-o",
         "--obfuscate",
         help="add to return a hashed result (default: no)",
+        action=argparse.BooleanOptionalAction,
+    )
+    parser.add_argument(
+        "-t",
+        "--tile",
+        help="add to return the tile coordinates (default: no)",
         action=argparse.BooleanOptionalAction,
     )
     args = parser.parse_args()
