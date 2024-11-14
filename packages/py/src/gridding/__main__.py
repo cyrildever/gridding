@@ -18,7 +18,7 @@ def main(args):
     -o --obfuscate
         add flag to get a hashed result
     -t --tile
-        add flag to return the tile coordinates
+        add flag to return the tile coordinates instead
 
     Usage
     -----

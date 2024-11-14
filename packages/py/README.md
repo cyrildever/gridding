@@ -160,7 +160,7 @@ For now, only the `WGS-84` system is available and can be used in conjunction wi
 
 You may also use the main script to get the "carreau" from some GPS coordinates directly in a terminal, eg.
 ```
-usage: python3 -m gridding [-h] -x LONGITUDE -y LATITUDE -r RESOLUTION [-o | --obfuscate | --no-obfuscate]
+usage: python -m gridding [-h] -x LONGITUDE -y LATITUDE -r RESOLUTION [-o | --obfuscate | --no-obfuscate] [-t | --tile | --no-tile]
 
 options:
   -h, --help            show this help message and exit
@@ -172,8 +172,11 @@ options:
                         the grid resolution, eg. '200m'
   -o, --obfuscate, --no-obfuscate
                         add to return a hashed result (default: no)
+  -t, --tile, --no-tile
+                        add to return the tile coordinates instead (default: no)
 ```
 _NB: The optional obfuscated result is a unique SHA-256 hexadecimal string._
+
 
 ### Tests
 
