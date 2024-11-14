@@ -7,16 +7,18 @@ class TestGrid(TestCase):
     grid = Grid(Resolution(200, METER))
 
     def test_from_address(self):
-        code = self.grid.from_address(
+        code, tile = self.grid.from_address(
             " 9, boulevard Gouvion Saint-Cyr - 75017 Paris",
             FR(filepath="../../data/fr_address_repository_test.csv"),
         )
         self.assertEqual(code, "WGS84|RES200m|N4888413|E0228839")
+        self.assertEqual(tile.to_string(), "4207.2719")
 
     def test_from_gps(self):
-        code = self.grid.from_gps(GPS(2, 45))
+        code, tile = self.grid.from_gps(GPS(2, 45))
         self.assertEqual(code, "WGS84|RES200m|N4499998|E0199812")
-        close_point = self.grid.from_gps(GPS(2.0005, 45.0005))
+        self.assertEqual(tile.to_string(), "2048.2809")
+        close_point, _ = self.grid.from_gps(GPS(2.0005, 45.0005))
         self.assertEqual(code, close_point)
         with self.assertRaises(Exception):
             self.grid.from_gps(GPS(-10, -6))
