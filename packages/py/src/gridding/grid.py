@@ -1,6 +1,6 @@
 import math
 
-from gridding import GIS, GPS, PostalAddress, WGS84
+from gridding import GIS, GPS, PostalAddress, Tile, WGS84
 
 KILOMETER = "km"
 METER = "m"
@@ -52,44 +52,50 @@ class Grid:
         self.pivot = pivot
         self.system = system
 
-    def from_address(self, address: str, repository: PostalAddress) -> str:
+    def from_address(self, address: str, repository: PostalAddress) -> tuple[str, Tile]:
         """
-        Returns the tile ID from the passed full address, eg. `WGS84|RES200m|N2471400|E0486123`
+        Returns the tile informations (code, coordinate) from the passed full address,
+        eg. code: `WGS84|RES200m|N2471400|E0486123`, coordinate: `1234.4567`
         """
         point = repository.address2gps(address)
         return self.from_gps(point)
 
-    def from_gps(self, point: GPS) -> str:
+    def from_gps(self, point: GPS) -> tuple[str, Tile]:
         """
-        Returns the tile ID from the passed GPS coordinates, eg. `WGS84|RES200m|N2471400|E0486123`
+        Returns the tile informations (code, coordinate) from the passed GPS coordinates,
+        eg. code: `WGS84|RES200m|N2471400|E0486123`, coordinate: `1234.4567`
         """
         side = self._get_side_in_meters()
 
         # First, search along latitude
         current_y = self.pivot.y()
         previous_y = current_y
+        y = 1
         if current_y < point.y():
             up = self.system.delta_latitude(side, current_y)
             while point.y() > current_y:
                 previous_y = current_y
                 current_y += up
                 up = self.system.delta_latitude(side, current_y)
+                y += 1
         else:
             raise Exception("Find another pivot that remains the bottom point")
 
         # Then, search along longitude
         current_x = self.pivot.x()
         previous_x = current_x
+        x = 1
         if current_x < point.x():
             left = self.system.delta_longitude(side, current_x, current_y)
             while point.x() > current_x:
                 previous_x = current_x
                 current_x += left
+                x += 1
         else:
             raise Exception("Find another pivot that remains the left point")
 
-        # Finally, build code
-        return self._get_code(GPS(previous_x, previous_y))
+        # Finally, build code and coordinate
+        return self._get_code(GPS(previous_x, previous_y)), Tile(x, y)
 
     # Private methods
 

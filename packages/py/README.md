@@ -13,14 +13,16 @@ This is a Python library implementing the "carroyage" for geographical data.
 
 In order to be able to make analysis in the more granular level of the "carreau", this provides an easy reference to building custom grids by allowing to assign a unique tile / "carreau" ID to a geographical coordinate (latitude, longitude) or a French postal address.
 
-Indeed, the result of the computation gives the ID according to the EU directive INSPIRE in the following format:
+Indeed, the result of the computation gives the code according to the EU directive INSPIRE in the following format:
 `WGS84|RES200m|N2471400|E0486123`
 that could be decomposed as a pipe-separated string with:
 - the projection system, eg. `WGS84`;
 - the resolution of the grid, ie. the size of the square, eg. `RES200m` for $200\text{ m}$;
 - the bottom-left point of the grid's bounding box defined by:
   * its latitude in decimal degrees, eg. `N2471400` for $\text{N }24.714000°$;
-  * its longitude, eg. `E0486123` for $\text{E }4.861230°$.
+  * its longitude, eg. `E0486123` for $\text{E }4.861230°$;
+
+as well as the coordinate in the grid in the form of `<row>.<column>` from the initial bottom-left point.
 
 It would need as input parameters:
 - the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }41.316666°$ / $\text{W }5.151111$);
@@ -120,7 +122,7 @@ If you want to use the `from_address()` feature, you need to build or upload the
 
 #### 1) <u>Module</u>
 
-To get the tile / "carreau" ID from GPS coordinates:
+To get the tile / "carreau" from GPS coordinates:
 ```python
 from gridding import METER, WGS84, GPS, Grid, Resolution
 
@@ -129,16 +131,16 @@ grid = Grid(
     GPS(-5.151111, 41.316666),
     WGS84(),
 )
-carreau = grid.from_gps(my_point)
-print(f"This GPS point belongs to the carreau with ID: {carreau}")
+carreau, tile = grid.from_gps(my_point)
+print(f"This GPS point belongs to the carreau with code: {carreau}, and coordinate: {tile.to_string()}")
 ```
 
 To get it from a French postal address:
 ```python
 from gridding import FR
 
-carreau = grid.from_address("9 boulevard Gouvion Saint-Cyr 75017 Paris", FR())
-print(f"This address belongs to the carreau with ID: {carreau}")
+carreau, tile = grid.from_address("9 boulevard Gouvion Saint-Cyr 75017 Paris", FR())
+print(f"This address belongs to the carreau with code: {carreau}, and coordinate: {tile.to_string()}")
 ```
 
 To get it from X/Y coordinates:
@@ -146,9 +148,11 @@ To get it from X/Y coordinates:
 from gridding import XY
 
 my_point = XY(647872.07, 5110548.44, "UTM", "WGS84")
-carreau = grid.from_xy(my_point)
-print(f"This X/Y point belongs to the carreau with ID: {carreau}")
+carreau, tile = grid.from_xy(my_point)
+print(f"This X/Y point belongs to the carreau with code: {carreau}, and coordinate: {tile.to_string()}")
 ```
+
+You may want to use the "distance" between two tiles
 
 For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
 
