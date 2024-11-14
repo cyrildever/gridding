@@ -44,9 +44,9 @@ D_{lat} = \pi \cdot \frac{a (1 - e^2)}{(1 - e^2 \sin^2(\text{latitude}))^{3/2}} 
 where
 - $a$ is the semi-major axis of the Earth's ellipsoid (in `WGS84`, $a = 6378137$);
 - $e$ is the excentricity of the ellipsoid, given by:
-  ```math
-  e = \sqrt{1 - \frac{b^2}{a^2}}
-  ```
+```math
+e = \sqrt{1 - \frac{b^2}{a^2}}
+```
   (in `WGS84`, $b = 6356752.3142$)
 - $latitude$ is the latitude of the point in radians.
 
