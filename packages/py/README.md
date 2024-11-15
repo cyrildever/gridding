@@ -13,7 +13,7 @@ This is a Python library implementing the "carroyage" for geographical data.
 
 In order to be able to make analysis in the more granular level of the "carreau", this provides an easy reference to building custom grids by allowing to assign a unique tile / "carreau" ID to a geographical coordinate (latitude, longitude) or a French postal address.
 
-Indeed, the result of the computation gives the code according to the EU directive INSPIRE in the following format:
+Indeed, the result of the computation gives the ID according to the [EU directive INSPIRE](https://www.insee.fr/fr/information/5008701?sommaire=5008710#titre-bloc-14) in the following format:
 `WGS84|RES200m|N2471400|E0486123`
 that could be decomposed as a pipe-separated string with:
 - the projection system, eg. `WGS84`;
