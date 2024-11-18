@@ -12,14 +12,17 @@ class TestGrid(TestCase):
             FR(filepath="../../data/fr_address_repository_test.csv"),
         )
         self.assertEqual(code, "WGS84|RES200m|N4888412|E0228838")
-        self.assertEqual(tile.to_string(), "4206.2718")
+        self.assertEqual(tile.to_string(), "4205.2717")
 
     def test_from_gps(self):
         code, tile = self.grid.from_gps(GPS(2, 45))
         self.assertEqual(code, "WGS84|RES200m|N4499997|E0199811")
-        self.assertEqual(tile.to_string(), "2047.2808")
+        self.assertEqual(tile.to_string(), "2046.2807")
         close_point, _ = self.grid.from_gps(GPS(2.0005, 45.0005))
         self.assertEqual(code, close_point)
+        off_grid, off_tile = self.grid.from_gps(GPS(-5.151, 41.317))
+        self.assertEqual(off_grid, "WGS84|RES200m|N4131666|W0515112")
+        self.assertEqual(off_tile.to_string(), "0.0")
         off_grid, off_tile = self.grid.from_gps(GPS(-5.152, 41.316))
         self.assertEqual(off_grid, "WGS84|RES200m|N4131486|W0515351")
         self.assertEqual(off_tile.to_string(), "-1.-1")

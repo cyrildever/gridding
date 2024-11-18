@@ -73,6 +73,7 @@ class Grid:
         y = 0
         if current_y <= point.y():
             up = self.system.delta_latitude(side, current_y)
+            current_y += up
             while point.y() > current_y:
                 previous_y = current_y
                 current_y += up
@@ -94,6 +95,7 @@ class Grid:
         x = 0
         if current_x <= point.x():
             right = self.system.delta_longitude(side, current_x, current_y)
+            current_x += right
             while point.x() > current_x:
                 previous_x = current_x
                 current_x += right
