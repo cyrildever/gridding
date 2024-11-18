@@ -45,7 +45,7 @@ class Grid:
     def __init__(
         self,
         resolution: Resolution,
-        pivot: GPS = GPS(-5.151111, 41.316666),
+        pivot: GPS = GPS(-5.151110, 41.316666),
         system: GIS = WGS84(),
     ):
         self.resolution = resolution

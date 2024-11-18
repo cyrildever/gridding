@@ -21,7 +21,7 @@ class TestGrid(TestCase):
         close_point, _ = self.grid.from_gps(GPS(2.0005, 45.0005))
         self.assertEqual(code, close_point)
         off_grid, off_tile = self.grid.from_gps(GPS(-5.151, 41.317))
-        self.assertEqual(off_grid, "WGS84|RES200m|N4131666|W0515112")
+        self.assertEqual(off_grid, "WGS84|RES200m|N4131666|W0515111")
         self.assertEqual(off_tile.to_string(), "0.0")
         off_grid, off_tile = self.grid.from_gps(GPS(-5.152, 41.316))
         self.assertEqual(off_grid, "WGS84|RES200m|N4131486|W0515351")

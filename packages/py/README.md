@@ -25,7 +25,7 @@ that could be decomposed as a pipe-separated string with:
 as well as the coordinate in the grid in the form of `<row>.<column>` from the initial bottom-left point.
 
 It would need as input parameters:
-- the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }41.316666°$ / $\text{W }5.151111$);
+- the coordinates of the initial point of the grid (by default the bottom-left point of the bounding box covering the French metropolitan territory: $\text{N }41.316666°$ / $\text{W }5.151110$);
 - the size and scale of the grid, eg. `200m`, `1km`, ...;
 - the projection system (default: `WGS84`).
 
@@ -128,7 +128,7 @@ from gridding import METER, WGS84, GPS, Grid, Resolution
 
 grid = Grid(
     Resolution(200, METER),
-    GPS(-5.151111, 41.316666),
+    GPS(-5.151110, 41.316666),
     WGS84(),
 )
 carreau, tile = grid.from_gps(my_point)
@@ -160,6 +160,8 @@ print(f"The radius between these two tiles is equal to {distance} tiles")
 The idea here is to be able to easily know if a tile is within a certain tile distance of another, eg. two tiles away in each direction.
 
 For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
+
+**IMPORTANT**: when using negative coordinates for a pivot point, be sure to give it a `0` as 6th decimal.
 
 #### 2) <u>Script</u>
 
