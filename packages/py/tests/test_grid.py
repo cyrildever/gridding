@@ -11,18 +11,21 @@ class TestGrid(TestCase):
             " 9, boulevard Gouvion Saint-Cyr - 75017 Paris",
             FR(filepath="../../data/fr_address_repository_test.csv"),
         )
-        self.assertEqual(code, "WGS84|RES200m|N4888413|E0228839")
-        self.assertEqual(tile.to_string(), "4207.2719")
+        self.assertEqual(code, "WGS84|RES200m|N4888412|E0228838")
+        self.assertEqual(tile.to_string(), "4206.2718")
 
     def test_from_gps(self):
         code, tile = self.grid.from_gps(GPS(2, 45))
-        self.assertEqual(code, "WGS84|RES200m|N4499998|E0199812")
-        self.assertEqual(tile.to_string(), "2048.2809")
+        self.assertEqual(code, "WGS84|RES200m|N4499997|E0199811")
+        self.assertEqual(tile.to_string(), "2047.2808")
         close_point, _ = self.grid.from_gps(GPS(2.0005, 45.0005))
         self.assertEqual(code, close_point)
+        off_grid, off_tile = self.grid.from_gps(GPS(-5.152, 41.316))
+        self.assertEqual(off_grid, "WGS84|RES200m|N4131486|W0515351")
+        self.assertEqual(off_tile.to_string(), "-1.-1")
         off_grid, off_tile = self.grid.from_gps(GPS(-10, -6))
-        self.assertEqual(off_grid, "WGS84|RES200m|S0599990|W0999938")
-        self.assertEqual(off_tile.to_string(), "-26196.-2673")
+        self.assertEqual(off_grid, "WGS84|RES200m|S0600171|W1000119")
+        self.assertEqual(off_tile.to_string(), "-26197.-2674")
 
 
 class TestResolution(TestCase):
@@ -32,4 +35,4 @@ class TestResolution(TestCase):
         res = Resolution(1, KILOMETER)
         self.assertEqual(res.to_string(), "RES1km")
         with self.assertRaises(Exception):
-            Resolution(56, "dl")
+            Resolution(50, "cl")

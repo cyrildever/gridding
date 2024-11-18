@@ -70,8 +70,8 @@ class Grid:
         # First, search along latitude
         current_y = self.pivot.y()
         previous_y = current_y
-        y = 1
-        if current_y < point.y():
+        y = 0
+        if current_y <= point.y():
             up = self.system.delta_latitude(side, current_y)
             while point.y() > current_y:
                 previous_y = current_y
@@ -80,17 +80,19 @@ class Grid:
                 y += 1
         else:
             down = self.system.delta_latitude(side, current_y)
+            current_y -= down
+            y -= 1
             while point.y() < current_y:
-                previous_y = current_y
                 current_y -= down
                 down = self.system.delta_latitude(side, current_y)
                 y -= 1
+            previous_y = current_y
 
         # Then, search along longitude
         current_x = self.pivot.x()
         previous_x = current_x
-        x = 1
-        if current_x < point.x():
+        x = 0
+        if current_x <= point.x():
             right = self.system.delta_longitude(side, current_x, current_y)
             while point.x() > current_x:
                 previous_x = current_x
@@ -98,10 +100,12 @@ class Grid:
                 x += 1
         else:
             left = self.system.delta_longitude(side, current_x, current_y)
+            current_x -= left
+            x -= 1
             while point.x() < current_x:
-                previous_x = current_x
                 current_x -= left
                 x -= 1
+            previous_x = current_x
 
         # Finally, build code and coordinate
         return self._get_code(GPS(previous_x, previous_y)), Tile(x, y)
@@ -115,9 +119,11 @@ class Grid:
         NB: only 5 digits are kept in the decimal degree used
         """
         ns = "N" if bottom_left.y() >= 0 else "S"
-        y = "%07d" % math.ceil(abs(bottom_left.y()) * 100000)
+        coord_y = abs(bottom_left.y()) * 100000
+        y = "%07d" % (math.ceil(coord_y) if bottom_left.y() < 0 else math.floor(coord_y))
         we = "E" if bottom_left.x() >= 0 else "W"
-        x = "%07d" % math.ceil(abs(bottom_left.x()) * 100000)
+        coord_x = abs(bottom_left.x()) * 100000
+        x = "%07d" % (math.ceil(coord_x) if bottom_left.x() < 0 else math.floor(coord_x))
         return "|".join(
             [self.system.name(), self.resolution.to_string(), f"{ns}{y}", f"{we}{x}"]
         )
