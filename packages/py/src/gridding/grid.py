@@ -79,20 +79,29 @@ class Grid:
                 up = self.system.delta_latitude(side, current_y)
                 y += 1
         else:
-            raise Exception("Find another pivot that remains the bottom point")
+            down = self.system.delta_latitude(side, current_y)
+            while point.y() < current_y:
+                previous_y = current_y
+                current_y -= down
+                down = self.system.delta_latitude(side, current_y)
+                y -= 1
 
         # Then, search along longitude
         current_x = self.pivot.x()
         previous_x = current_x
         x = 1
         if current_x < point.x():
-            left = self.system.delta_longitude(side, current_x, current_y)
+            right = self.system.delta_longitude(side, current_x, current_y)
             while point.x() > current_x:
                 previous_x = current_x
-                current_x += left
+                current_x += right
                 x += 1
         else:
-            raise Exception("Find another pivot that remains the left point")
+            left = self.system.delta_longitude(side, current_x, current_y)
+            while point.x() < current_x:
+                previous_x = current_x
+                current_x -= left
+                x -= 1
 
         # Finally, build code and coordinate
         return self._get_code(GPS(previous_x, previous_y)), Tile(x, y)

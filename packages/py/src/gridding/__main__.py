@@ -18,7 +18,7 @@ def main(args):
     -o --obfuscate
         add flag to get a hashed result
     -t --tile
-        add flag to return the tile coordinates instead
+        add flag to return the tile coordinates instead of the carreau id
 
     Usage
     -----

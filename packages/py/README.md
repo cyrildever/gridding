@@ -152,7 +152,12 @@ carreau, tile = grid.from_xy(my_point)
 print(f"This X/Y point belongs to the carreau with code: {carreau}, and coordinate: {tile.to_string()}")
 ```
 
-You may want to use the "distance" between two tiles
+You may want to use the "distance" between two tiles (which returns a sort of average radius in tiles from one tile to the other):
+```python
+distance = Tile.Distance(tile1, tile2)
+print(f"The radius between these two tiles is equal to {distance} tiles")
+```
+The idea here is to be able to easily know if a tile is within a certain tile distance of another, eg. two tiles away in each direction.
 
 For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
 
@@ -173,7 +178,7 @@ options:
   -o, --obfuscate, --no-obfuscate
                         add to return a hashed result (default: no)
   -t, --tile, --no-tile
-                        add to return the tile coordinates instead (default: no)
+                        add to return the tile coordinates instead of the carreau id (default: no)
 ```
 _NB: The optional obfuscated result is a unique SHA-256 hexadecimal string._
 

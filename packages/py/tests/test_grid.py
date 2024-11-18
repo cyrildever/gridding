@@ -20,8 +20,9 @@ class TestGrid(TestCase):
         self.assertEqual(tile.to_string(), "2048.2809")
         close_point, _ = self.grid.from_gps(GPS(2.0005, 45.0005))
         self.assertEqual(code, close_point)
-        with self.assertRaises(Exception):
-            self.grid.from_gps(GPS(-10, -6))
+        off_grid, off_tile = self.grid.from_gps(GPS(-10, -6))
+        self.assertEqual(off_grid, "WGS84|RES200m|S0599990|W0999938")
+        self.assertEqual(off_tile.to_string(), "-26196.-2673")
 
 
 class TestResolution(TestCase):
