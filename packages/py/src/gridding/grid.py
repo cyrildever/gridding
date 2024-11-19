@@ -122,10 +122,14 @@ class Grid:
         """
         ns = "N" if bottom_left.y() >= 0 else "S"
         coord_y = abs(bottom_left.y()) * 100000
-        y = "%07d" % (math.ceil(coord_y) if bottom_left.y() < 0 else math.floor(coord_y))
+        y = "%07d" % (
+            math.ceil(coord_y) if bottom_left.y() < 0 else math.floor(coord_y)
+        )
         we = "E" if bottom_left.x() >= 0 else "W"
         coord_x = abs(bottom_left.x()) * 100000
-        x = "%07d" % (math.ceil(coord_x) if bottom_left.x() < 0 else math.floor(coord_x))
+        x = "%07d" % (
+            math.ceil(coord_x) if bottom_left.x() < 0 else math.floor(coord_x)
+        )
         return "|".join(
             [self.system.name(), self.resolution.to_string(), f"{ns}{y}", f"{we}{x}"]
         )

@@ -10,6 +10,14 @@ class TestUtils(TestCase):
             " 9, boulevard Gouvion Saint-Cyr - 75017 Paris.", dictionary
         )
         self.assertEqual(normalized, "9 bd gouvion st cyr 75017 paris")
+        normalized = normalize(
+            """
+24bis, boulevar GOUVION ST-CYR
+75000 PARIS Cedex 17
+""",
+            dictionary,
+        )
+        self.assertEqual(normalized, "24 b bd gouvion st cyr 75000 paris")
 
     def test_hash(self):
         hashed = hash(string2bytearray("This is a test"))

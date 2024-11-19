@@ -33,10 +33,18 @@ def normalize(address: str, dictionary: dict) -> str:
     """
     Returns a full address normalized using the passed dictionary
     """
-    normalized = re.sub(r"[\s\.,;:\/\\'\"\-_\(\)$+=\n\t]+", " ", address.lower()).strip()
+    # Remove all punctuation and put in lower case
+    normalized = re.sub(
+        r"[\s\.,;:\/\\'\"\-_\(\)$+=\n\t]+", " ", address.lower()
+    ).strip()
+    # Replace accented characters
     normalized = normalized.translate(
         str.maketrans("àäãâçéèêëìïîôöòùûüñ", "aaaaceeeeiiiooouuun")
     )
+    # Get rid of final numbers in the ending city name (arrondissement, cedex, ...)
+    normalized = re.sub(r"[0-9]+$", "", normalized)
+    # Separate eventual repetitor from street number
+    normalized = re.sub(r"^(\d+)([a-z]*)\s(.*)", r"\1 \2 \3", normalized)
     return substitute(normalized, dictionary)
 
 
