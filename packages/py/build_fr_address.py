@@ -55,15 +55,21 @@ def process(args):
             try:
                 parts = str(line).split(";")
                 if parts[0] != "id" and len(parts) > 13:
+                    numero = parts[2]
+                    rep = parts[3]
+                    voie = parts[4]
                     city = (
                         parts[17] if "arrondissement" in parts[7].lower() else parts[7]
                     )
-                    postal_code = parts[5] if int(parts[5]) < 96000 else None
+                    postal_code = (
+                        parts[5]
+                        if int(parts[5].lower().replace("2a", "20").replace("2b", "20"))
+                        < 96000
+                        else None
+                    )
                     if postal_code:
                         # numero rep nom_voie code_postal nom_commune|libelle_acheminement
-                        full_address = (
-                            f"{parts[2]} {parts[3]} {parts[4]} {postal_code} {city}"
-                        )
+                        full_address = f"{numero} {rep} {voie} {postal_code} {city}"
                         normalized = normalizer.normalize(full_address)
                         if normalized and parts[12] and parts[13]:
                             hashed = hash(string2bytearray(normalized)).hex()
