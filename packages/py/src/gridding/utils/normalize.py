@@ -33,9 +33,9 @@ def normalize(address: str, dictionary: dict) -> str:
     """
     Returns a full address normalized using the passed dictionary
     """
-    normalized = re.sub(r"[\s\.,;:\/\\'\"\-_\(\)$+=]+", " ", address.lower()).strip()
+    normalized = re.sub(r"[\s\.,;:\/\\'\"\-_\(\)$+=\n\t]+", " ", address.lower()).strip()
     normalized = normalized.translate(
-        str.maketrans("àäãâçéèêëìïôöòùûü", "aaaaceeeeiiooouuu")
+        str.maketrans("àäãâçéèêëìïîôöòùûüñ", "aaaaceeeeiiiooouuun")
     )
     return substitute(normalized, dictionary)
 
