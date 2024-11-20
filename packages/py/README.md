@@ -125,7 +125,7 @@ Your one-line address must be compliant with the following guidelines:
 - `<numero>` is the street number;
 - `<repetitor>` is the eventual addition to the number, eg. `bis`, `ter`, ...;
 - `<voie>` is the street name including its type;
-- `<lieu_dit>` is a distinct place name (neither the city nor a postal box information);
+- `<lieu_dit>` is a distinct locality (neither the city nor a postal box information);
 - `<cp>` is the postal code in a full integer format (`2A000` must be transformed in `20000` for Corsica for example);
 - `<ville>` is the city name (ideally without further information, ie. no `Arrondissement` or `Cedex` mentions).
 
