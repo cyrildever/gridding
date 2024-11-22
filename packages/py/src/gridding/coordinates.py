@@ -34,14 +34,14 @@ class GPS(Coordinates):
     """
 
     def __init__(self, longitude: float, latitude: float):
-        self._x = longitude
-        self._y = latitude
+        self.__x = longitude
+        self.__y = latitude
 
     def x(self) -> float:
-        return self._x
+        return self.__x
 
     def y(self) -> float:
-        return self._y
+        return self.__y
 
     def z(self) -> None | float:
         return None
@@ -73,14 +73,14 @@ class Tile(Coordinates):
         return Tile(column, row)
 
     def __init__(self, column: int, row: int):
-        self._x = float(column)
-        self._y = float(row)
+        self.__x = float(column)
+        self.__y = float(row)
 
     def x(self) -> float:
-        return self._x
+        return self.__x
 
     def y(self) -> float:
-        return self._y
+        return self.__y
 
     def z(self) -> None | float:
         return None
@@ -89,7 +89,7 @@ class Tile(Coordinates):
         """
         Returns the tile as a &lt;row&gt;.&lt;column&gt; string
         """
-        return f"{int(self._y)}.{int(self._x)}"
+        return f"{int(self.__y)}.{int(self.__x)}"
 
 
 class XY(Coordinates):
@@ -98,16 +98,16 @@ class XY(Coordinates):
     """
 
     def __init__(self, x: float, y: float, projection="UTM", gis="WGS84"):
-        self._x = x
-        self._y = y
+        self.__x = x
+        self.__y = y
         self.projection = projection
         self.gis = gis
 
     def x(self) -> float:
-        return self._x
+        return self.__x
 
     def y(self) -> float:
-        return self._y
+        return self.__y
 
     def z(self) -> None | float:
         return None
