@@ -30,6 +30,12 @@ class TestGrid(TestCase):
         self.assertEqual(off_grid, "WGS84|RES200m|S0600171|W1000119")
         self.assertEqual(off_tile.to_string(), "-26197.-2674")
 
+    def test_get_tile(self):
+        tile = self.grid.get_tile("WGS84|RES200m|N4499997|E0199811")
+        self.assertEqual(tile.to_string(), "2046.2807")
+        self.assertEqual(tile.x(), 2807)
+        self.assertEqual(tile.y(), 2046)
+
 
 class TestResolution(TestCase):
     def test_to_string(self):

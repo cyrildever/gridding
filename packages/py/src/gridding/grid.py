@@ -74,7 +74,7 @@ class Grid:
         if current_y <= point.y():
             up = self.system.delta_latitude(side, current_y)
             current_y += up
-            while point.y() > current_y:
+            while point.y() >= self._rounded_coord(current_y):
                 previous_y = current_y
                 current_y += up
                 up = self.system.delta_latitude(side, current_y)
@@ -83,7 +83,7 @@ class Grid:
             down = self.system.delta_latitude(side, current_y)
             current_y -= down
             y -= 1
-            while point.y() < current_y:
+            while point.y() <= self._rounded_coord(current_y):
                 current_y -= down
                 down = self.system.delta_latitude(side, current_y)
                 y -= 1
@@ -96,7 +96,7 @@ class Grid:
         if current_x <= point.x():
             right = self.system.delta_longitude(side, current_x, current_y)
             current_x += right
-            while point.x() > current_x:
+            while point.x() >= self._rounded_coord(current_x):
                 previous_x = current_x
                 current_x += right
                 x += 1
@@ -104,13 +104,33 @@ class Grid:
             left = self.system.delta_longitude(side, current_x, current_y)
             current_x -= left
             x -= 1
-            while point.x() < current_x:
+            while point.x() <= self._rounded_coord(current_x):
                 current_x -= left
                 x -= 1
             previous_x = current_x
 
         # Finally, build code and coordinate
         return self._get_code(GPS(previous_x, previous_y)), Tile(x, y)
+
+    def get_tile(self, from_carreau: str) -> Tile:
+        """
+        Returns the tile from the passed carreau ID in the current grid
+        """
+        if not from_carreau.startswith(self.system.name()):
+            raise Exception("Invalid GIS")
+        parts = from_carreau.split("|")
+        latitude = float(parts[2][1:]) / (
+            -100000.0 if parts[2].startswith("S") else 100000.0
+        )
+        longitude = float(parts[3][1:]) / (
+            -100000.0 if parts[3].startswith("W") else 100000.0
+        )
+        point = GPS(longitude, latitude)
+        carreau, tile = self.from_gps(point)
+        if carreau == from_carreau:
+            return tile
+        else:
+            raise Exception("Impossible case")
 
     # Private methods
 
@@ -121,17 +141,25 @@ class Grid:
         NB: only 5 digits are kept in the decimal degree used
         """
         ns = "N" if bottom_left.y() >= 0 else "S"
-        coord_y = abs(bottom_left.y()) * 100000
-        y = "%07d" % (
-            math.ceil(coord_y) if bottom_left.y() < 0 else math.floor(coord_y)
-        )
+        y = str("%08.5f" % abs(self._rounded_coord(bottom_left.y()))).replace(".", "")
         we = "E" if bottom_left.x() >= 0 else "W"
-        coord_x = abs(bottom_left.x()) * 100000
-        x = "%07d" % (
-            math.ceil(coord_x) if bottom_left.x() < 0 else math.floor(coord_x)
-        )
+        x = str("%08.5f" % abs(self._rounded_coord(bottom_left.x()))).replace(".", "")
         return "|".join(
             [self.system.name(), self.resolution.to_string(), f"{ns}{y}", f"{we}{x}"]
+        )
+
+    def _rounded_coord(self, x_or_y: float) -> float:
+        """
+        Return the computed 5-digit coordinate
+        """
+        coord = abs(x_or_y * 100000)
+        sign = -1 if x_or_y < 0 else 1
+        return (
+            float(
+                "%07d"
+                % (sign * (math.ceil(coord) if x_or_y < 0 else math.floor(coord)))
+            )
+            / 100000
         )
 
     def _get_side_in_meters(self) -> float:
