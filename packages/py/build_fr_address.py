@@ -25,7 +25,7 @@ def process(args):
     Beforehand, for France, download into the ./data/ folder the latest CSV file coming from https://adresse.data.gouv.fr/donnees-nationales
     _(it's a 26,048,452 lines file as of November 10th, 2024)_
 
-    **IMPORTANT**: Use the `-g` operator with caution as it's heavily time- and resources-consuming (about 580Hz).
+    **IMPORTANT**: Use the `-g` operator with caution as it's heavily time- and resources-consuming (less than 150Hz).
 
     @see https://github.com/BaseAdresseNationale/adresse.data.gouv.fr/blob/master/public/schemas/adresses-csv.md
     """
@@ -36,11 +36,11 @@ def process(args):
         grid = Grid(resolution=Resolution(size=200, unit=METER))
 
     with open(args.file, "r") as input, (
-        open("fr_address_repository.csv", "w") if args.repository else nullcontext
+        open("fr_address_repository.csv", "w") if args.repository else nullcontext()
     ) as repo, (
-        open("fr_address_dictionary.csv", "w") if args.dictionary else nullcontext
+        open("fr_address_dictionary.csv", "w") if args.dictionary else nullcontext()
     ) as dico, (
-        open("fr_address_grid.csv", "w") if args.grid else nullcontext
+        open("fr_address_grid.csv", "w") if args.grid else nullcontext()
     ) as carreaux:
         print(
             str.format(
@@ -79,8 +79,10 @@ def process(args):
                             if dico:
                                 dico.write(f"{hashed},{full_address}\n")
                             if carreaux:
-                                carreau, _ = grid.from_gps(gps)
-                                carreaux.write(f"{hashed},{carreau}\n")
+                                carreau, tile = grid.from_gps(gps)
+                                carreaux.write(
+                                    f"{hashed},{carreau},{tile.to_string()}\n"
+                                )
                             nb += 1
                             if nb % 10000 == 0:
                                 print(
