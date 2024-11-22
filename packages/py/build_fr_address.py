@@ -1,4 +1,6 @@
 import argparse
+import csv
+import re
 from contextlib import nullcontext
 from datetime import datetime
 
@@ -51,9 +53,9 @@ def process(args):
                 "\n\t- grid" if args.grid else "",
             )
         )
-        for line in input:
+        input_reader = csv.reader(input, delimiter=";")
+        for parts in input_reader:
             try:
-                parts = str(line).split(";")
                 if parts[0] != "id" and len(parts) > 13:
                     numero = parts[2]
                     rep = parts[3]
@@ -61,15 +63,13 @@ def process(args):
                     city = (
                         parts[17] if "arrondissement" in parts[7].lower() else parts[7]
                     )
-                    postal_code = (
-                        parts[5]
-                        if int(parts[5].lower().replace("2a", "20").replace("2b", "20"))
-                        < 96000
-                        else None
-                    )
+                    cp = parts[5] if parts[5] else parts[6]
+                    postal_code = cp.lower().replace("2a", "20").replace("2b", "20")
                     if postal_code:
-                        # numero rep nom_voie code_postal nom_commune|libelle_acheminement
-                        full_address = f"{numero} {rep} {voie} {postal_code} {city}"
+                        # numero rep nom_voie code_postal|code_insee nom_commune|libelle_acheminement
+                        full_address = re.sub(
+                            r"\s+", " ", f"{numero} {rep} {voie} {postal_code} {city}"
+                        ).strip()
                         normalized = normalizer.normalize(full_address)
                         if normalized and parts[12] and parts[13]:
                             hashed = hash(string2bytearray(normalized)).hex()
@@ -77,7 +77,9 @@ def process(args):
                             if repo:
                                 repo.write(f"{hashed},{gps.y()},{gps.x()}\n")
                             if dico:
-                                dico.write(f"{hashed},{full_address}\n")
+                                dico.write(
+                                    f"{hashed},{full_address.replace(',', '')}\n"
+                                )
                             if carreaux:
                                 carreau, tile = grid.from_gps(gps)
                                 carreaux.write(
@@ -90,7 +92,7 @@ def process(args):
                                 )
             except Exception as e:
                 print(
-                    f"{datetime.now().isoformat()} - An error occurred with the following line: {line}"
+                    f"{datetime.now().isoformat()} - An error occurred with the following line: {';'.join(parts)}"
                 )
                 print(e)
                 continue

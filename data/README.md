@@ -2,12 +2,12 @@
 
 1) Download the CSV file from the [official French government website](https://adresse.data.gouv.fr/donnees-nationales).
 
-It should be a file called `adresses-france.csv`.
+It should be a file called `adresses-france.csv` with semicolon (`;`) as separator.
 
 2) Use it to build both the repository and dictionary files:
 ```console
 $ cd <path/to/>gridding/packages/py/
-$ python3 build_repo.py -f="<path/to/>adresses-france.csv"
+$ python3 build_fr_address.py -f "<path/to/>data/adresses-france.csv" -r -d
 ```
 
 3) Save and compress the two generated files:
