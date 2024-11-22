@@ -55,7 +55,7 @@ class Tile(Coordinates):
     """
 
     @staticmethod
-    def Distance(t1, t2) -> float:
+    def Distance(t1: "Tile", t2: "Tile") -> float:
         """
         Computes the distance between two Tiles,
         returning the number of tiles in each direction
