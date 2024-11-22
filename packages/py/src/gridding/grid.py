@@ -65,7 +65,7 @@ class Grid:
         Returns the tile informations (code, coordinate) from the passed GPS coordinates,
         eg. code: `WGS84|RES200m|N2471400|E0486123`, coordinate: `1234.4567`
         """
-        side = self._get_side_in_meters()
+        side = self.__get_side_in_meters()
 
         # First, search along latitude
         current_y = self.pivot.y()
@@ -74,7 +74,7 @@ class Grid:
         if current_y <= point.y():
             up = self.system.delta_latitude(side, current_y)
             current_y += up
-            while point.y() >= self._rounded_coord(current_y):
+            while point.y() >= self.__rounded_coord(current_y):
                 previous_y = current_y
                 current_y += up
                 up = self.system.delta_latitude(side, current_y)
@@ -83,7 +83,7 @@ class Grid:
             down = self.system.delta_latitude(side, current_y)
             current_y -= down
             y -= 1
-            while point.y() <= self._rounded_coord(current_y):
+            while point.y() <= self.__rounded_coord(current_y):
                 current_y -= down
                 down = self.system.delta_latitude(side, current_y)
                 y -= 1
@@ -96,7 +96,7 @@ class Grid:
         if current_x <= point.x():
             right = self.system.delta_longitude(side, current_x, current_y)
             current_x += right
-            while point.x() >= self._rounded_coord(current_x):
+            while point.x() >= self.__rounded_coord(current_x):
                 previous_x = current_x
                 current_x += right
                 x += 1
@@ -104,13 +104,13 @@ class Grid:
             left = self.system.delta_longitude(side, current_x, current_y)
             current_x -= left
             x -= 1
-            while point.x() <= self._rounded_coord(current_x):
+            while point.x() <= self.__rounded_coord(current_x):
                 current_x -= left
                 x -= 1
             previous_x = current_x
 
         # Finally, build code and coordinate
-        return self._get_code(GPS(previous_x, previous_y)), Tile(x, y)
+        return self.__get_code(GPS(previous_x, previous_y)), Tile(x, y)
 
     def get_tile(self, from_carreau: str) -> Tile:
         """
@@ -134,21 +134,21 @@ class Grid:
 
     # Private methods
 
-    def _get_code(self, bottom_left: GPS) -> str:
+    def __get_code(self, bottom_left: GPS) -> str:
         """
         Returns the actual code using the passed bottom-left GPS coordinates of the tile
 
         NB: only 5 digits are kept in the decimal degree used
         """
         ns = "N" if bottom_left.y() >= 0 else "S"
-        y = str("%08.5f" % abs(self._rounded_coord(bottom_left.y()))).replace(".", "")
+        y = str("%08.5f" % abs(self.__rounded_coord(bottom_left.y()))).replace(".", "")
         we = "E" if bottom_left.x() >= 0 else "W"
-        x = str("%08.5f" % abs(self._rounded_coord(bottom_left.x()))).replace(".", "")
+        x = str("%08.5f" % abs(self.__rounded_coord(bottom_left.x()))).replace(".", "")
         return "|".join(
             [self.system.name(), self.resolution.to_string(), f"{ns}{y}", f"{we}{x}"]
         )
 
-    def _rounded_coord(self, x_or_y: float) -> float:
+    def __rounded_coord(self, x_or_y: float) -> float:
         """
         Return the computed 5-digit coordinate
         """
@@ -162,7 +162,7 @@ class Grid:
             / 100000
         )
 
-    def _get_side_in_meters(self) -> float:
+    def __get_side_in_meters(self) -> float:
         """
         Returns the grid side size in meters
         """
