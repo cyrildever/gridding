@@ -134,7 +134,7 @@ Feel free to add any normalizing tools through pull requests in the library to h
 
 #### 1) <u>Module</u>
 
-To get the tile / "carreau" from GPS coordinates:
+To get the tile / "carreau" from GPS coordinates using a GPS pivot, ie. the bottom-left point of your grid:
 ```python
 from gridding import METER, WGS84, GPS, Grid, Resolution
 
@@ -146,6 +146,8 @@ grid = Grid(
 carreau, tile = grid.from_gps(my_point)
 print(f"This GPS point belongs to the carreau with code: {carreau}, and coordinate: {tile.to_string()}")
 ```
+
+**IMPORTANT**: when using negative coordinates for a pivot point, be sure to give it a `0` as 6th decimal.
 
 To get it from a French postal address:
 ```python
@@ -164,16 +166,14 @@ carreau, tile = grid.from_xy(my_point)
 print(f"This X/Y point belongs to the carreau with code: {carreau}, and coordinate: {tile.to_string()}")
 ```
 
+For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
+
 You may want to use the "distance" between two tiles (which returns a sort of average radius in tiles from one tile to the other):
 ```python
 distance = Tile.Distance(tile1, tile2)
 print(f"The radius between these two tiles is equal to {distance} tiles")
 ```
 The idea here is to be able to easily know if a tile is within a certain tile distance of another, eg. two tiles away in each direction.
-
-For now, only the `WGS-84` system is available and can be used in conjunction with the `UTM` projection if need be to get X/Y coordinates.
-
-**IMPORTANT**: when using negative coordinates for a pivot point, be sure to give it a `0` as 6th decimal.
 
 #### 2) <u>Script</u>
 
