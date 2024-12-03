@@ -25,6 +25,9 @@ class Normalizer:
     def normalize(self, address: str) -> str:
         """
         Returns the normalized address
+
+        :param address: The input address string
+        :return normalized: The normalized address
         """
         return normalize(address, self.dictionary)
 
@@ -32,6 +35,10 @@ class Normalizer:
 def normalize(address: str, dictionary: dict) -> str:
     """
     Returns a full address normalized using the passed dictionary
+
+    :param address: The input address string
+    :param dictionary: The dictionary object with key/value respectively being the word to search and the word to substitute to it
+    :return normalized: The normalized string
     """
     # Remove all punctuation and put in lower case
     normalized = re.sub(
