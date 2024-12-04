@@ -10,13 +10,17 @@ class Projection:
 
     def from_xy(self, x: float, y: float) -> tuple[float, float]:
         """
-        Returns the latitude and longitude expressed in decimal degrees from the passed X and Y coordinates
+        :param x: The X coordinate
+        :param y: The Y coordinate
+        :return tuple: The latitude and longitude expressed in decimal degrees
         """
         pass
 
     def to_xy(self, latitude: float, longitude: float) -> tuple[float, float]:
         """
-        Returns the X and Y coordinates from the passed latitude and longitude expressed in degrees
+        :param latitude: The latitude expressed in degrees
+        :param longitude: The longitude expressed in degrees
+        :return tuple: The X and Y coordinates
         """
         pass
 

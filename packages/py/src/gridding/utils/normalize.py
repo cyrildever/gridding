@@ -24,7 +24,7 @@ class Normalizer:
 
     def normalize(self, address: str) -> str:
         """
-        Returns the normalized address
+        Builds the normalized address
 
         :param address: The input address string
         :return normalized: The normalized address
@@ -34,7 +34,7 @@ class Normalizer:
 
 def normalize(address: str, dictionary: dict) -> str:
     """
-    Returns a full address normalized using the passed dictionary
+    Builds a full address normalized using the passed dictionary
 
     :param address: The input address string
     :param dictionary: The dictionary object with key/value respectively being the word to search and the word to substitute to it

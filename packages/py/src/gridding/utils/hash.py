@@ -3,7 +3,7 @@ from hashlib import sha256
 
 def hash(input: bytearray) -> bytearray:
     """
-    Returns the SHA-256 digest
+    Builds the SHA-256 hash
 
     :param input: The byte array to hash
     :return hashed: The byte array of the digest

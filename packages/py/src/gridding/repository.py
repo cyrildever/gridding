@@ -30,7 +30,8 @@ class PostalAddress(Repository):
 
     def address2gps(self, full_address: str) -> GPS:
         """
-        Returns the GPS coordinates from the passed full address
+        :param full_address: The full stringified address
+        :return gps: The GPS coordinates
         """
         pass
 
@@ -40,6 +41,10 @@ class PostalAddress(Repository):
 
         It expects a directory of postal addresses holding the correspondence
         between the hexadecimal hash of the normalized address and the actual one-liner address
+
+        :param coordinates: The GPS coordinates
+        :param directory: The key/value directory to use as reference
+        :return address: The one-liner address if found
         """
         pass
 
