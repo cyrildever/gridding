@@ -8,19 +8,22 @@ class GIS:
 
     def d_lat(self, latitude: float) -> float:
         """
-        :return d_lat: The distance in meter for one degree in latitude expressed in degrees
+        :return: The distance in meter for one degree in latitude expressed in degrees
+        :rtype: float
         """
         pass
 
     def d_lon(self, latitude: float) -> float:
         """
-        :return d_lon: The distance in meter for one degree in longitude at the passed latitude expressed in degrees
+        :return: The distance in meter for one degree in longitude at the passed latitude expressed in degrees
+        :rtype: float
         """
         pass
 
     def delta_latitude(self, distance: float, latitude: float) -> float:
         """
-        :return delta_lat: The degrees covered by the distance in meter around the given latitude expressed in degrees
+        :return: The degrees covered by the distance in meter around the given latitude expressed in degrees
+        :rtype: float
         """
         pass
 
@@ -28,37 +31,43 @@ class GIS:
         self, distance: float, longitude: float, latitude: float
     ) -> float:
         """
-        :return delta_lon: The degrees covered by the distance in meter at the given longitude and latitude expressed in degrees
+        :return: The degrees covered by the distance in meter at the given longitude and latitude expressed in degrees
+        :rtype: float
         """
         pass
 
     def get_a(self) -> float:
         """
-        :return a: The semi-major axis `a` of the system
+        :return: The semi-major axis `a` of the system
+        :rtype: float
         """
         pass
 
     def get_e(self) -> float:
         """
-        :return e: The excentricity `e` of the system
+        :return: The excentricity `e` of the system
+        :rtype: float
         """
         pass
 
     def get_k0(self) -> float:
         """
-        :return k0: The UTM scale factor `k0` for the system
+        :return: The UTM scale factor `k0` for the system
+        :rtype: float
         """
         pass
 
     def get_lambda0(self, longitude: float) -> float:
         """
-        :return lambda0: The UTM zone's central longitude `lambda0` in radians for the passed longitude expressed in degrees
+        :return: The UTM zone's central longitude `lambda0` in radians for the passed longitude expressed in degrees
+        :rtype: float
         """
         pass
 
     def name(self) -> str:
         """
-        :return name: The code name of the GIS
+        :return: The code name of the GIS
+        :rtype: str
         """
         pass
 

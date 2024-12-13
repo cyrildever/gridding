@@ -8,19 +8,22 @@ class Coordinates:
 
     def x(self) -> float:
         """
-        :return x: The "horizontal" coordinate, eg. longitude, X, width, left/right, column...
+        :return: The "horizontal" coordinate, eg. longitude, X, width, left/right, column...
+        :rtype: float
         """
         pass
 
     def y(self) -> float:
         """
-        :return y: The "vertical" coordinate, eg. latitude, Y, height, top/bottom, row...
+        :return: The "vertical" coordinate, eg. latitude, Y, height, top/bottom, row...
+        :rtype: float
         """
         pass
 
     def z(self) -> None | float:
         """
-        :return z: The third dimension if any, eg. altitude, Z, depth, up/down...
+        :return: The third dimension if any, eg. altitude, Z, depth, up/down, layer...
+        :rtype: float
         """
         pass
 
@@ -60,8 +63,11 @@ class Tile(Coordinates):
         Computes the distance between two Tiles
 
         :param t1: First tile instance
+        :type t1: Tile
         :param t2: Second tile instance
-        :return distance: The number of tiles in each direction
+        :type t2: Tile
+        :return: The number of tiles in each direction
+        :rtype: float
         """
         return math.sqrt(
             math.pow(t2.x() - t1.x(), 2) + math.pow(t2.y() - t1.y(), 2)
@@ -73,7 +79,9 @@ class Tile(Coordinates):
         Returns the tile from the passed coordinate string
 
         :param coord: The &lt;row&gt;.&lt;column&gt; string representation of a Tile
-        :return `Tile`: The corresponding tile instance
+        :type coord: str
+        :return: The corresponding tile instance
+        :rtype: Tile
         """
         row, column = coord.split(".", 2)
         return Tile(column, row)
@@ -93,7 +101,8 @@ class Tile(Coordinates):
 
     def to_string(self) -> str:
         """
-        :return string: The tile as a &lt;row&gt;.&lt;column&gt;
+        :return: The tile as a &lt;row&gt;.&lt;column&gt;
+        :rtype: str
         """
         return f"{int(self.__y)}.{int(self.__x)}"
 

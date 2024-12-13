@@ -69,8 +69,10 @@ class Grid:
         Builds the tile informations (code, coordinate) from the passed GPS coordinates,
         eg. code: `WGS84|RES200m|N2471400|E0486123`, coordinate: `1234.4567`
 
-        :param point: The GPS point to use
-        :return tuple: The carreau and the tile instance
+        :param point: The coordinates to use
+        :type point: GPS
+        :return: The carreau ID and the tile instance
+        :rtype: tuple[str, Tile]
         """
         side = self.__get_side_in_meters()
 
@@ -124,7 +126,9 @@ class Grid:
         Build the tile from the passed carreau ID in the current grid
 
         :param from_carreau: The carreau code/ID
-        :return `Tile`: The tile instance
+        :type from_carreau: str
+        :return: The tile instance
+        :rtype: Tile
         """
         if not from_carreau.startswith(self.system.name()):
             raise Exception("Invalid GIS")
