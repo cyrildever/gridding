@@ -8,19 +8,22 @@ class Coordinates:
 
     def x(self) -> float:
         """
-        Returns the "horizontal" coordinate, eg. longitude, X, width, left/right, column...
+        :return: The "horizontal" coordinate, eg. longitude, X, width, left/right, column...
+        :rtype: float
         """
         pass
 
     def y(self) -> float:
         """
-        Returns the "vertical" coordinate, eg. latitude, Y, height, top/bottom, row...
+        :return: The "vertical" coordinate, eg. latitude, Y, height, top/bottom, row...
+        :rtype: float
         """
         pass
 
     def z(self) -> None | float:
         """
-        Returns the third dimension if any, eg. altitude, Z, depth, up/down...
+        :return: The third dimension if any, eg. altitude, Z, depth, up/down, layer...
+        :rtype: float
         """
         pass
 
@@ -57,17 +60,28 @@ class Tile(Coordinates):
     @staticmethod
     def Distance(t1: "Tile", t2: "Tile") -> float:
         """
-        Computes the distance between two Tiles,
-        returning the number of tiles in each direction
+        Computes the distance between two Tiles
+
+        :param t1: First tile instance
+        :type t1: Tile
+        :param t2: Second tile instance
+        :type t2: Tile
+        :return: The number of tiles in each direction
+        :rtype: float
         """
         return math.sqrt(
             math.pow(t2.x() - t1.x(), 2) + math.pow(t2.y() - t1.y(), 2)
         ) / math.sqrt(2)
 
     @staticmethod
-    def FromString(coord: str):
+    def FromString(coord: str) -> "Tile":
         """
         Returns the tile from the passed coordinate string
+
+        :param coord: The &lt;row&gt;.&lt;column&gt; string representation of a Tile
+        :type coord: str
+        :return: The corresponding tile instance
+        :rtype: Tile
         """
         row, column = coord.split(".", 2)
         return Tile(column, row)
@@ -87,7 +101,8 @@ class Tile(Coordinates):
 
     def to_string(self) -> str:
         """
-        Returns the tile as a &lt;row&gt;.&lt;column&gt; string
+        :return: The tile as a &lt;row&gt;.&lt;column&gt;
+        :rtype: str
         """
         return f"{int(self.__y)}.{int(self.__x)}"
 

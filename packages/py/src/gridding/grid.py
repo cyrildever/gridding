@@ -29,7 +29,7 @@ class Resolution:
 
     def to_string(self) -> str:
         """
-        Returns the code to use in a tile's ID, eg. `RES200m`
+        :return string: The code to use in a tile's ID, eg. `RES200m`
         """
         return "RES%d%s" % (self.size, self.unit)
 
@@ -54,16 +54,25 @@ class Grid:
 
     def from_address(self, address: str, repository: PostalAddress) -> tuple[str, Tile]:
         """
-        Returns the tile informations (code, coordinate) from the passed full address,
+        Builds the tile informations (code, coordinate) from the passed full address,
         eg. code: `WGS84|RES200m|N2471400|E0486123`, coordinate: `1234.4567`
+
+        :param address: The postal address to use
+        :param repository: The `PostalAddress` instance
+        :return tuple: The carreau and the tile instance
         """
         point = repository.address2gps(address)
         return self.from_gps(point)
 
     def from_gps(self, point: GPS) -> tuple[str, Tile]:
         """
-        Returns the tile informations (code, coordinate) from the passed GPS coordinates,
+        Builds the tile informations (code, coordinate) from the passed GPS coordinates,
         eg. code: `WGS84|RES200m|N2471400|E0486123`, coordinate: `1234.4567`
+
+        :param point: The coordinates to use
+        :type point: GPS
+        :return: The carreau ID and the tile instance
+        :rtype: tuple[str, Tile]
         """
         side = self.__get_side_in_meters()
 
@@ -114,7 +123,12 @@ class Grid:
 
     def get_tile(self, from_carreau: str) -> Tile:
         """
-        Returns the tile from the passed carreau ID in the current grid
+        Build the tile from the passed carreau ID in the current grid
+
+        :param from_carreau: The carreau code/ID
+        :type from_carreau: str
+        :return: The tile instance
+        :rtype: Tile
         """
         if not from_carreau.startswith(self.system.name()):
             raise Exception("Invalid GIS")

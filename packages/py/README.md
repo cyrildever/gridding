@@ -5,7 +5,7 @@ _Build geographical grids in Python_
 ![GitHub last commit](https://img.shields.io/github/last-commit/cyrildever/gridding)
 ![GitHub issues](https://img.shields.io/github/issues/cyrildever/gridding)
 ![GitHub license](https://img.shields.io/github/license/cyrildever/gridding)
-![PyPI - Version](https://img.shields.io/pypi/v/gridding)
+![PyPI - Version](https://img.shields.io/pypi/v/gridding-py)
 
 This is a Python library implementing the "carroyage" for geographical data.
 

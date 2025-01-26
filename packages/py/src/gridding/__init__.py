@@ -1,6 +1,6 @@
 # __init__.py
 
-__version__ = "0.4.2"
+__version__ = "1.0.0"
 
 from .utils import *
 from .coordinates import *
