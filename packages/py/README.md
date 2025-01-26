@@ -211,4 +211,4 @@ See the [LICENSE](LICENSE) file.
 
 
 <hr />
-&copy; 2024 Cyril Dever. All rights reserved.
+&copy; 2024-2025 Cyril Dever. All rights reserved.
