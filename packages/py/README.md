@@ -100,6 +100,42 @@ _NB: If the searched point is in the south, add_ $10,000,000$ _to_ $Y$ _to avoid
 
 With all these formulas, one is now able to build a full system placing any GPS or XY coordinates into a unique "carreau". This library implements one way to do it.
 
+#### <u>LAEA projection (optional INSPIRE grid)</u>
+
+The optional `LAEAGrid` works the other way round: instead of converting a distance in meters into degrees around each latitude, it projects every GPS point onto a plane where distances are in meters, then cuts that plane into squares. The latitude and longitude formulas above are therefore not used, and tiles of different sizes share the same borders.
+
+The projection is the ellipsoidal Lambert Azimuthal Equal Area of the European `ETRS89-LAEA` system (EPSG:3035), with the following parameters:
+- $a = 6378137$ and $e = 0.0818191908426$ (same ellipsoid values as above);
+- $\varphi_0 = 52°$ and $\lambda_0 = 10°$ for the center of the projection;
+- $FE = 4321000$ and $FN = 3210000$ for the false easting and northing.
+
+With $\varphi$ and $\lambda$ the latitude and longitude in radians, the following data are computed first:
+- $q(\varphi) = (1 - e^2) \left( \frac{\sin\varphi}{1 - e^2 \sin^2\varphi} - \frac{1}{2e} \ln\frac{1 - e \sin\varphi}{1 + e \sin\varphi} \right)$, with $q_P = q(\frac{\pi}{2})$
+- $\beta = \arcsin\frac{q(\varphi)}{q_P}$ and $\beta_0 = \arcsin\frac{q(\varphi_0)}{q_P}$
+- $R_q = a \sqrt{\frac{q_P}{2}}$
+- $D = \frac{a \cos\varphi_0}{\sqrt{1 - e^2 \sin^2\varphi_0} \cdot R_q \cos\beta_0}$
+- $B = R_q \sqrt{\frac{2}{1 + \sin\beta_0 \sin\beta + \cos\beta_0 \cos\beta \cos(\lambda - \lambda_0)}}$
+
+One can now compute the easting $E$ and northing $N$ in meters:
+- $E = FE + B \cdot D \cos\beta \sin(\lambda - \lambda_0)$
+- $N = FN + \frac{B}{D} \left( \cos\beta_0 \sin\beta - \sin\beta_0 \cos\beta \cos(\lambda - \lambda_0) \right)$
+
+_eg._ $\text{N }50°$ _/_ $\text{E }5°$ _gives_ $E = 3962799.45$ _and_ $N = 2999718.85$ _(the example of the EPSG guidance note 7-2)._
+
+The tile of side $s$ in meters containing the point is then simply given by its column and row:
+```math
+column = \left\lfloor \frac{E}{s} \right\rfloor \qquad row = \left\lfloor \frac{N}{s} \right\rfloor
+```
+and its ID by the bottom-left corner $(column \times s, row \times s)$, _eg. for_ $s = 200$: _column_ $19813$, _row_ $14998$, _hence_ `CRS3035RES200mN2999600E3962600`.
+
+Because every tile border is a multiple of its side, a tile of side $s_1$ contains exactly $(s_1 / s_2)^2$ tiles of side $s_2$ whenever $s_2$ divides $s_1$, eg. 25 tiles of $200\text{ m}$ in a tile of $1\text{ km}$: the parent of a tile is found by dividing its column and row by $s_1 / s_2$.
+
+To go back from $(E, N)$ to GPS coordinates, eg. for the center of a tile at $((column + 0.5) \times s, (row + 0.5) \times s)$:
+- $\rho = \sqrt{\left(\frac{E - FE}{D}\right)^2 + \left(D (N - FN)\right)^2}$ and $C = 2 \arcsin\frac{\rho}{2 R_q}$
+- $\beta' = \arcsin\left(\cos C \sin\beta_0 + \frac{D (N - FN) \sin C \cos\beta_0}{\rho}\right)$
+- $\lambda = \lambda_0 + \arctan\frac{(E - FE) \sin C}{D \rho \cos\beta_0 \cos C - D^2 (N - FN) \sin\beta_0 \sin C}$
+- $\varphi = \beta' + \left(\frac{e^2}{3} + \frac{31 e^4}{180} + \frac{517 e^6}{5040}\right) \sin 2\beta' + \left(\frac{23 e^4}{360} + \frac{251 e^6}{3780}\right) \sin 4\beta' + \frac{761 e^6}{45360} \sin 6\beta'$
+
 
 ### Install
 
@@ -175,11 +211,31 @@ print(f"The radius between these two tiles is equal to {distance} tiles")
 ```
 The idea here is to be able to easily know if a tile is within a certain tile distance of another, eg. two tiles away in each direction.
 
-#### 2) <u>Script</u>
+#### 2) <u>INSPIRE grid (optional)</u>
+
+The `Grid` above remains the default. As an option, `LAEAGrid` builds square tiles in meters in the European `ETRS89-LAEA` projection (EPSG:3035), ie. the INSPIRE grid also used by the INSEE "carroyage". Its IDs follow the INSPIRE format, eg. `CRS3035RES200mN2999600E3962600` where `N` and `E` are the northing and easting in meters of the tile's bottom-left corner, and the resolution is always written in meters (`RES1000m` for `1km`).
+
+Its tiles nest exactly across resolutions whose sizes divide each other, eg. a `1km` tile holds exactly 5x5 `200m` tiles, which allows multi-resolution grids. A tile's `x` (column) and `y` (row) are absolute indices from the projection's origin, increasing eastwards and northwards; no pivot is needed.
+```python
+from gridding import KILOMETER, METER, GPS, LAEAGrid, Resolution
+
+grid = LAEAGrid(Resolution(200, METER))
+carreau, tile = grid.from_gps(GPS(5.0, 50.0))   # CRS3035RES200mN2999600E3962600, 14998.19813
+tile = grid.get_tile(carreau)                    # back from the carreau ID
+center = grid.center(tile)                       # GPS coordinates of the tile's center
+sw, se, ne, nw = grid.corners(tile)              # GPS coordinates of the tile's corners
+square = grid.around(tile, 2)                    # the 5x5 tiles centered on the tile
+parent = grid.parent(tile, Resolution(1, KILOMETER))
+children = LAEAGrid(Resolution(1, KILOMETER)).children(parent, Resolution(200, METER))
+tiles = grid.tiles(GPS(2.30, 48.84), GPS(2.40, 48.88))   # tiles covering a latitude/longitude box
+```
+Lists of tiles are ordered by rows from south to north, then by columns from west to east. The `LAEA` projection class is also available on its own (`to_xy()` and `from_xy()`). GPS coordinates are taken as ETRS89, whose gap with WGS-84 (around one meter) is negligible at the scale of a tile.
+
+#### 3) <u>Script</u>
 
 You may also use the main script to get the "carreau" from some GPS coordinates directly in a terminal, eg.
 ```
-usage: python -m gridding [-h] -x LONGITUDE -y LATITUDE -r RESOLUTION [-o | --obfuscate | --no-obfuscate] [-t | --tile | --no-tile]
+usage: python -m gridding [-h] -x LONGITUDE -y LATITUDE -r RESOLUTION [-o | --obfuscate | --no-obfuscate] [-t | --tile | --no-tile] [-l | --laea | --no-laea]
 
 options:
   -h, --help            show this help message and exit
@@ -193,6 +249,8 @@ options:
                         add to return a hashed result (default: no)
   -t, --tile, --no-tile
                         add to return the tile coordinates instead of the carreau id (default: no)
+  -l, --laea, --no-laea
+                        add to use the INSPIRE grid in the ETRS89-LAEA projection (default: no)
 ```
 _NB: The optional obfuscated result is a unique SHA-256 hexadecimal string._
 

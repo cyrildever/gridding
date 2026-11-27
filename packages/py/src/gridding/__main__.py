@@ -1,6 +1,6 @@
 import argparse
 
-from gridding import GPS, Grid, hash, Resolution, string2bytearray
+from gridding import GPS, Grid, hash, LAEAGrid, Resolution, string2bytearray
 
 
 def main(args):
@@ -19,13 +19,15 @@ def main(args):
         add flag to get a hashed result
     -t --tile
         add flag to return the tile coordinates instead of the carreau id
+    -l --laea
+        add flag to use the INSPIRE grid in the ETRS89-LAEA projection
 
     Usage
     -----
     $ python -m gridding -x -2.342808 -y 48.877198 -r 200m
     """
     resolution = Resolution.FromString(args.resolution)
-    grid = Grid(resolution)
+    grid = LAEAGrid(resolution) if args.laea else Grid(resolution)
     longitude = float(args.longitude.replace(",", "."))
     latitude = float(args.latitude.replace(",", "."))
     carreau, tile = grid.from_gps(GPS(longitude, latitude))
@@ -59,6 +61,12 @@ if __name__ == "__main__":
         "-t",
         "--tile",
         help="add to return the tile coordinates (default: no)",
+        action=argparse.BooleanOptionalAction,
+    )
+    parser.add_argument(
+        "-l",
+        "--laea",
+        help="add to use the INSPIRE grid in the ETRS89-LAEA projection (default: no)",
         action=argparse.BooleanOptionalAction,
     )
     args = parser.parse_args()
