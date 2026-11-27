@@ -6,6 +6,7 @@ ave	av
 avn	av
 avenues	av
 boulev	bd
+boul	bd
 boulevard	bd
 boulevar	bd
 blvd	bd
@@ -16,12 +17,17 @@ che	ch
 chemin	ch
 chemins	ch
 chm	ch
+chem	ch
+chaussee	chs
+chau	chs
 cour	crs
 cours	crs
+cr	crs
 domaine	dom
 domaines	dom
 escalier	esc
 escaliers	esc
+esplanade	esp
 impas	imp
 impasse	imp
 impasses	imp
@@ -29,6 +35,11 @@ lotissement	lot
 lotissements	lot
 passage	pass
 passages	pass
+parvis	prv
+parv	prv
+montee	mte
+mnt	mte
+promenade	prom
 pce	pl
 place	pl
 places	pl
@@ -41,6 +52,8 @@ residence	res
 residences	res
 route	rte
 routes	rte
+rondpoint	rpt
+rdpt	rpt
 r	rue
 ru	rue
 ruelle	rle
@@ -85,7 +98,11 @@ et
 general	gal
 gnrl	gal
 gl	gal
+gen	gal
 president	pdt
+commandant	cdt
+marechal	mal
+docteur	dr
 grande	gd
 grandes	gd
 grand	gd
@@ -103,4 +120,6 @@ cedx
 cdex	
 cx	
 cdx	
+faub	fbg
 faubourg	fbg
+fg	fbg
