@@ -1,7 +1,0 @@
-eslint.config.mjs
-tsconfig.json
-node_modules
-lib
-test
-*.tgz
-.gitignore

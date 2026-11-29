@@ -1,6 +1,10 @@
 # gridding
 _Build geographical grids in Go_
 
+![Github tag (latest by date)](https://img.shields.io/github/v/tag/cyrildever/gridding)
+![Github last commit](https://img.shields.io/github/last-commit/cyrildever/gridding)
+![Github issues](https://img.shields.io/github/issues/cyrildever/gridding)
+
 This module is the Go version of the LAEA mode of [gridding](../../README.md): square tiles in meters in the European `ETRS89-LAEA` projection (EPSG:3035), aligned on the INSPIRE grid used by the INSEE _carroyage_. Its tiles nest exactly across resolutions whose sizes divide each other (eg. 200m tiles in a 1km tile), and its tile IDs follow the INSPIRE format, eg. `CRS3035RES200mN2029800E4252400`. It gives the same projection and the same tiles as the Python package, which its tests check.
 
 The default WGS-84 grid of the Python packages is not part of it yet.
@@ -31,6 +35,8 @@ square, _ := grid.Around(tile, 2) // the 5x5 tiles centred on it
 $ cd packages/go
 $ go test ./...
 ```
+
+_NB: Any new publication uses the `packages/go/vX.Y.Z` tag, coherent with the latest global `vX.Y.Z` tag for the library._
 
 ### License
 
