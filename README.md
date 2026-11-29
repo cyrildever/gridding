@@ -5,7 +5,7 @@ _Build geographical grids_
 ![Github last commit](https://img.shields.io/github/last-commit/cyrildever/gridding)
 ![Github issues](https://img.shields.io/github/issues/cyrildever/gridding)
 
-This repository holds code to create geographical grids, ie. _carreau_ in French or _tile_ in English, in [Python](packages/py/README.md).
+This repository holds code to create geographical grids, ie. _carreau_ in French or _tile_ in English, in [Python](packages/py/README.md), [TypeScript](packages/ts/README.md) and, for its LAEA mode, [Go](packages/go/README.md).
 
 
 <hr />
